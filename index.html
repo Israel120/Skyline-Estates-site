@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Estates — Premium Real Estate in Nigeria</title>
+<meta name="description" content="Find your perfect home in Lagos. Luxora Realty connects you with premium properties in Banana Island, Victoria Island, Ikoyi and Lekki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">S</div>
+    Skyline Estates
+  </a>
+  <ul class="nav-links">
+    <li><a href="#listings">Properties</a></li>
+    <li><a href="#areas">Locations</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#contact">Contact</a></li>
+    
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">List property</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#listings" onclick="closeMobile()">Properties</a>
+  <a href="#areas" onclick="closeMobile()">Locations</a>
+  <a href="#agents" onclick="closeMobile()">Agents</a>
+  <a href="#calculator" onclick="closeMobile()">Calculator</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <button class="btn-primary" style="margin-top:16px">List property</button>
+</div>
+
+<!-- ======= HERO ======= -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Lagos & Beyond</div>
+    <h1>Find Your <em>Dream</em><br>Home in Nigeria</h1>
+    <p class="hero-sub">Premium properties in Lagos' finest neighbourhoods. Buy, rent or invest with confidence.</p>
+
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active" data-type="buy">Buy</button>
+        <button class="search-tab" data-type="rent">Rent</button>
+        <button class="search-tab" data-type="shortlet">Short-let</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field">
+          <label>Location</label>
+          <select>
+            <option>All of Lagos</option>
+            <option>Banana Island</option>
+            <option>Victoria Island</option>
+            <option>Ikoyi</option>
+            <option>Lekki Phase 1</option>
+            <option>Lekki Phase 2</option>
+            <option>Ajah</option>
+            <option>Oniru Estate</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Property type</label>
+          <select>
+            <option>Any type</option>
+            <option>Apartment</option>
+            <option>Duplex</option>
+            <option>Terraced</option>
+            <option>Detached Villa</option>
+            <option>Penthouse</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Budget</label>
+          <input type="text" placeholder="e.g. ₦50M - ₦200M">
+        </div>
+        <button class="search-btn">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="count" data-target="1240">0</span><span>+</span></div>
+        <div class="hero-stat-label">Active Listings</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="count" data-target="38">0</span><span>+</span></div>
+        <div class="hero-stat-label">Expert Agents</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="count" data-target="860">0</span><span>+</span></div>
+        <div class="hero-stat-label">Homes Sold</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="count" data-target="97">0</span><span>%</span></div>
+        <div class="hero-stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ======= LISTINGS ======= -->
+<section class="listings-section" id="listings">
+  <div class="listings-header reveal">
+    <div>
+      <div class="section-tag">Premium Portfolio</div>
+      <h2 class="section-title">Featured <em>Properties</em></h2>
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="buy">For Sale</button>
+      <button class="filter-tab" data-filter="rent">For Rent</button>
+      <button class="filter-tab" data-filter="shortlet">Short‑let</button>
+    </div>
+  </div>
+
+  <div class="listings-grid" id="listingsGrid">
+    <!-- Injected by JS -->
+  </div>
+
+  <div class="view-all-wrap reveal">
+    <button class="btn-primary btn-lg">View all properties &nbsp;<i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ======= HOW IT WORKS ======= -->
+<section class="hiw-section">
+  <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 0">
+    <div class="section-tag">Simple Process</div>
+    <h2 class="section-title">Your Journey to <em>Home Ownership</em></h2>
+    <p class="section-sub" style="margin:0 auto">We make finding and securing your perfect property straightforward and stress-free.</p>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-card reveal" data-step="01">
+      <div class="hiw-icon"><i class="fas fa-search"></i></div>
+      <h3>Search & Discover</h3>
+      <p>Browse our curated portfolio of premium properties. Use smart filters to narrow down by location, type, price and amenities. Save favourites to your personal dashboard.</p>
+    </div>
+    <div class="hiw-card reveal" style="transition-delay:0.15s" data-step="02">
+      <div class="hiw-icon"><i class="fas fa-calendar-check"></i></div>
+      <h3>Book a Viewing</h3>
+      <p>Schedule an in-person or virtual tour at a time that works for you. Our agents will walk you through every detail and answer every question you have.</p>
+    </div>
+    <div class="hiw-card reveal" style="transition-delay:0.3s" data-step="03">
+      <div class="hiw-icon"><i class="fas fa-file-signature"></i></div>
+      <h3>Secure & Move In</h3>
+      <p>Our legal and documentation team handles all the paperwork. From offer to title deed, we ensure a smooth, transparent transaction every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= AREAS ======= -->
+<section class="areas-section" id="areas">
+  <div class="reveal">
+    <div class="section-tag">Top Locations</div>
+    <h2 class="section-title">Explore <em>Prime</em> Areas</h2>
+    <p class="section-sub">Discover Lagos' most sought-after neighbourhoods, from serene island enclaves to vibrant mainland hubs.</p>
+  </div>
+
+  <div class="areas-grid reveal" style="transition-delay:0.2s">
+    <div class="area-card">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Banana Island luxury property" loading="lazy">
+      <div class="area-overlay"></div>
+      <div class="area-content">
+        <div class="area-name">Banana Island</div>
+        <div class="area-count">42 properties</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Victoria Island Lagos" loading="lazy">
+      <div class="area-overlay"></div>
+      <div class="area-content">
+        <div class="area-name">Victoria Island</div>
+        <div class="area-count">128 properties</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Ikoyi Lagos" loading="lazy">
+      <div class="area-overlay"></div>
+      <div class="area-content">
+        <div class="area-name">Ikoyi</div>
+        <div class="area-count">96 properties</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Lekki Lagos" loading="lazy">
+      <div class="area-overlay"></div>
+      <div class="area-content">
+        <div class="area-name">Lekki Phase 1</div>
+        <div class="area-count">214 properties</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Oniru Estate Lagos" loading="lazy">
+      <div class="area-overlay"></div>
+      <div class="area-content">
+        <div class="area-name">Oniru Estate</div>
+        <div class="area-count">67 properties</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= AGENTS ======= -->
+<section class="agents-section" id="agents">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Experts</div>
+    <h2 class="section-title">Meet the <em>Agents</em></h2>
+    <p class="section-sub">Seasoned professionals with deep market knowledge and a track record of closing premium deals.</p>
+  </div>
+  <div class="agents-grid" id="agentsGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- ======= TESTIMONIALS ======= -->
+<section class="testimonials-section">
+  <div class="reveal">
+    <div class="section-tag">Client Reviews</div>
+    <h2 class="section-title">What Our <em>Clients Say</em></h2>
+  </div>
+  <div class="testimonials-inner">
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="testiTrack">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+    <div class="testimonials-nav reveal">
+      <button class="testi-nav-btn" id="testiPrev"><i class="fas fa-arrow-left"></i></button>
+      <button class="testi-nav-btn" id="testiNext"><i class="fas fa-arrow-right"></i></button>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CALCULATOR ======= -->
+<section class="calc-section" id="calculator">
+  <div class="calc-inner">
+    <div class="reveal-left">
+      <div class="calc-text">
+        <div class="section-tag">Smart Planning</div>
+        <h2 class="section-title">Mortgage <em>Calculator</em></h2>
+        <p>Estimate your monthly payments instantly. Plan your investment with confidence using real Nigerian bank rates.</p>
+        <ul class="calc-checklist">
+          <li>Competitive bank mortgage rates from 6% p.a.</li>
+          <li>Up to 20-year repayment terms available</li>
+          <li>Federal Mortgage Bank (FMBN) eligible listings</li>
+          <li>Our agents can connect you with preferred lenders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="calc-box">
+        <h3>Estimate Monthly Payment</h3>
+        <div class="calc-field">
+          <label>Property Price (₦)</label>
+          <input type="number" id="calcPrice" value="50000000" placeholder="50,000,000">
+        </div>
+        <div class="calc-field">
+          <label>Down Payment — <span id="dpPct">20</span>%</label>
+          <input type="range" class="calc-range" id="calcDP" min="10" max="50" value="20" oninput="updateCalc()">
+          <div class="calc-range-labels"><span>10%</span><span>50%</span></div>
+        </div>
+        <div class="calc-field">
+          <label>Interest Rate (% per year)</label>
+          <input type="number" id="calcRate" value="18" step="0.5" placeholder="18">
+        </div>
+        <div class="calc-field">
+          <label>Loan Term</label>
+          <select id="calcTerm">
+            <option value="5">5 years</option>
+            <option value="10">10 years</option>
+            <option value="15" selected>15 years</option>
+            <option value="20">20 years</option>
+          </select>
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-item">
+            <div class="calc-result-label">Monthly Payment</div>
+            <div class="calc-result-value" id="calcMonthly">₦0</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">Total Interest</div>
+            <div class="calc-result-value small" id="calcInterest">₦0</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">Loan Amount</div>
+            <div class="calc-result-value small" id="calcLoan">₦0</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">Down Payment</div>
+            <div class="calc-result-value small" id="calcDPVal">₦0</div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:20px;padding:14px;font-size:15px;border-radius:var(--radius)" onclick="">Talk to a Mortgage Advisor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA ======= -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="section-tag">Get Started</div>
+    <h2>Ready to Find Your <em>Perfect Home?</em></h2>
+    <p>Whether you're buying, renting or looking to invest in Nigerian real estate, our team is here to guide you every step of the way.</p>
+    <div class="cta-btns">
+      <button class="btn-primary btn-lg"><i class="fab fa-whatsapp"></i> &nbsp;Chat on WhatsApp</button>
+      <button class="btn-outline-lg"><i class="fas fa-phone"></i> &nbsp;Call Us Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="nav-logo-icon" style="font-size:15px">L</div>
+        Luxora Realty
+      </div>
+      <p class="footer-desc">Lagos' leading premium real estate agency. Connecting discerning buyers, sellers and investors since 2012.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <ul class="footer-links">
+        <li><a href="#">Houses for Sale</a></li>
+        <li><a href="#">Houses for Rent</a></li>
+        <li><a href="#">Short-let Apartments</a></li>
+        <li><a href="#">Commercial Spaces</a></li>
+        <li><a href="#">Off-plan Projects</a></li>
+        <li><a href="#">Land for Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Skyline Estates</a></li>
+        <li><a href="#">Our Agents</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Buyer's Guide</a></li>
+        <li><a href="#">Seller's Guide</a></li>
+        <li><a href="#">Mortgage Info</a></li>
+        <li><a href="#">Property Valuation</a></li>
+        <li><a href="#">Legal & Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026  <span class="footer-gold">Skyline Estates</span>. All rights reserved. RC 1234567</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="login.html" style="color:var(--muted);font-size:12px">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/2349152252808" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+
+
+
+<script src="JS/scritp.js"></script>
+</body>
+</html>
