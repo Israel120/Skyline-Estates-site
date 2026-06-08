@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Luxora Realty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#08090F;--bg2:#0E1018;--bg3:#141823;--card:#1A1F2E;--card2:#1F2538;--gold:#C9A870;--gold-lt:#E8C98A;--gold-dk:#A6844E;--white:#F4F0EA;--off:#C8C2B6;--muted:#6B7280;--border:rgba(255,255,255,0.07);--border2:rgba(201,168,112,0.25);--green:#3CB97A;--red:#E05555;--blue:#4B8EF0;--purple:#8B5CF6;--orange:#F59E0B;--sidebar-w:260px;--t:0.25s cubic-bezier(0.4,0,0.2,1);--radius:10px;--radius-lg:16px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;display:flex;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:'Outfit',sans-serif}
+input,select,textarea{font-family:'Outfit',sans-serif}
+img{display:block;max-width:100%}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform var(--t);overflow-y:auto}
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:14px;color:#0A0B10;font-weight:700}
+.sidebar-badge{font-size:10px;background:rgba(201,168,112,0.15);color:var(--gold);border:1px solid var(--border2);padding:2px 8px;border-radius:50px;margin-left:auto;font-family:'Outfit',sans-serif;letter-spacing:.05em}
+.sidebar-nav{flex:1;padding:16px 12px}
+.nav-section-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:12px 8px 8px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);font-size:14px;color:var(--muted);transition:all var(--t);cursor:pointer;margin-bottom:2px;position:relative}
+.nav-item:hover{background:var(--bg3);color:var(--off)}
+.nav-item.active{background:rgba(201,168,112,0.1);color:var(--gold)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--gold);border-radius:2px}
+.nav-item i{width:18px;text-align:center;font-size:14px}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;padding:2px 7px;border-radius:50px;font-size:10px;font-weight:700}
+.nav-badge.gold{background:rgba(201,168,112,0.2);color:var(--gold)}
+.sidebar-bottom{padding:16px;border-top:1px solid var(--border)}
+.sidebar-user{display:flex;align-items:center;gap:10px}
+.sidebar-user img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--border2)}
+.sidebar-user-info{flex:1;min-width:0}
+.sidebar-user-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-user-role{font-size:11px;color:var(--muted)}
+.logout-btn{padding:6px;border-radius:8px;background:none;color:var(--muted);font-size:14px;transition:color var(--t)}
+.logout-btn:hover{color:var(--red)}
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(8,9,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+.topbar-title{font-size:20px;font-family:'Cormorant Garamond',serif;font-weight:600;flex:1}
+.topbar-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:8px 14px;width:220px}
+.topbar-search input{background:none;border:none;outline:none;color:var(--white);font-size:13px;width:100%}
+.topbar-search input::placeholder{color:var(--muted)}
+.topbar-search i{color:var(--muted);font-size:13px}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:36px;height:36px;border-radius:var(--radius);border:1px solid var(--border);background:none;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all var(--t);position:relative}
+.icon-btn:hover{border-color:var(--border2);color:var(--gold)}
+.icon-btn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg)}
+.btn-add{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;padding:9px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:all var(--t)}
+.btn-add:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,112,0.3)}
+.page-panel{display:none;padding:28px 32px;flex:1}
+.page-panel.active{display:block}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 22px;transition:all var(--t)}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.stat-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stat-icon-wrap{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.stat-icon-wrap.gold{background:rgba(201,168,112,0.15);color:var(--gold)}
+.stat-icon-wrap.green{background:rgba(60,185,122,0.15);color:var(--green)}
+.stat-icon-wrap.blue{background:rgba(75,142,240,0.15);color:var(--blue)}
+.stat-icon-wrap.purple{background:rgba(139,92,246,0.15);color:var(--purple)}
+.stat-icon-wrap.red{background:rgba(224,85,85,0.15);color:var(--red)}
+.stat-trend{font-size:12px;display:flex;align-items:center;gap:4px;font-weight:500}
+.stat-trend.up{color:var(--green)}.stat-trend.down{color:var(--red)}
+.stat-val{font-size:30px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:4px}
+.stat-label{font-size:13px;color:var(--muted)}
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.chart-title{font-size:17px;font-weight:500}
+.chart-period{display:flex;gap:6px}
+.period-btn{padding:5px 12px;border-radius:50px;font-size:12px;border:1px solid var(--border);background:none;color:var(--muted);transition:all var(--t)}
+.period-btn.active{background:rgba(201,168,112,0.12);border-color:var(--border2);color:var(--gold)}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:160px;padding-top:10px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar-wrap{width:100%;flex:1;display:flex;align-items:flex-end;gap:3px}
+.bar{flex:1;border-radius:4px 4px 0 0;min-height:4px;transition:height 1s cubic-bezier(0.4,0,0.2,1);cursor:pointer}
+.bar.primary{background:linear-gradient(to top,var(--gold-dk),var(--gold))}
+.bar.secondary{background:rgba(201,168,112,0.2)}
+.bar-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.chart-legend{display:flex;gap:16px;margin-top:14px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.donut-wrap{display:flex;align-items:center;justify-content:center;margin:10px 0}
+.donut-svg{width:140px;height:140px}
+.donut-items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.donut-item{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.donut-item-left{display:flex;align-items:center;gap:8px;color:var(--off)}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.donut-pct{color:var(--white);font-weight:500}
+.table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.table-title{font-size:17px;font-weight:500}
+.table-controls{display:flex;align-items:center;gap:10px}
+.table-search{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:7px 12px}
+.table-search input{background:none;border:none;outline:none;color:var(--white);font-size:13px;width:160px}
+.table-search input::placeholder{color:var(--muted)}
+.tbl-filter{padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:none;color:var(--muted);font-size:13px;transition:all var(--t);display:flex;align-items:center;gap:6px}
+.tbl-filter:hover{border-color:var(--border2);color:var(--off)}
+table{width:100%;border-collapse:collapse}
+thead th{padding:12px 22px;text-align:left;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;background:var(--bg3);border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border);transition:background var(--t)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,0.02)}
+td{padding:14px 22px;font-size:14px;vertical-align:middle}
+.td-img{display:flex;align-items:center;gap:12px}
+.td-img img{width:48px;height:36px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.td-name{font-weight:500;color:var(--white);margin-bottom:2px;font-size:13px}
+.td-sub{font-size:12px;color:var(--muted)}
+.status-pill{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.sp-active{background:rgba(60,185,122,0.15);color:var(--green)}
+.sp-pending{background:rgba(245,158,11,0.15);color:var(--orange)}
+.sp-sold{background:rgba(75,142,240,0.15);color:var(--blue)}
+.sp-rented{background:rgba(139,92,246,0.15);color:var(--purple)}
+.sp-new{background:rgba(60,185,122,0.15);color:var(--green)}
+.sp-closed{background:var(--bg3);color:var(--muted)}
+.row-actions{display:flex;gap:6px}
+.row-btn{padding:5px 12px;border-radius:6px;font-size:12px;border:1px solid var(--border);background:none;color:var(--muted);transition:all var(--t)}
+.row-btn:hover{border-color:var(--border2);color:var(--gold)}
+.row-btn.danger:hover{border-color:rgba(224,85,85,0.4);color:var(--red)}
+.row-btn.primary{background:rgba(201,168,112,0.1);border-color:var(--border2);color:var(--gold)}
+.td-avatar{display:flex;align-items:center;gap:10px}
+.td-avatar img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--border2)}
+.tbl-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tbl-info{font-size:13px;color:var(--muted)}
+.tbl-pages{display:flex;gap:6px}
+.pg-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.pg-btn:hover{border-color:var(--border2);color:var(--off)}
+.pg-btn.active{background:var(--gold);border-color:var(--gold);color:#0A0B10;font-weight:600}
+.leads-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.lead-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;transition:all var(--t)}
+.lead-card:hover{border-color:var(--border2)}
+.lead-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.lead-info h4{font-size:15px;font-weight:500;margin-bottom:3px}
+.lead-info p{font-size:12px;color:var(--muted)}
+.lead-score{width:44px;height:24px;border-radius:50px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;white-space:nowrap;padding:0 8px}
+.ls-hot{background:rgba(224,85,85,0.15);color:var(--red)}
+.ls-warm{background:rgba(245,158,11,0.15);color:var(--orange)}
+.ls-cold{background:rgba(75,142,240,0.15);color:var(--blue)}
+.lead-prop{font-size:12px;color:var(--gold);display:flex;align-items:center;gap:5px;margin-bottom:12px}
+.lead-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lead-tag{font-size:11px;background:var(--bg3);color:var(--muted);padding:3px 9px;border-radius:50px}
+.lead-time{font-size:12px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:5px}
+.lead-btns{display:flex;gap:8px}
+.lead-btn{flex:1;padding:8px;border-radius:var(--radius);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;transition:all var(--t)}
+.lb-wa{background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25D366}
+.lb-wa:hover{background:rgba(37,211,102,0.2)}
+.lb-call{background:none;border:1px solid var(--border);color:var(--off)}
+.lb-call:hover{border-color:var(--border2);color:var(--gold)}
+.lb-mark{background:rgba(201,168,112,0.1);border:1px solid var(--border2);color:var(--gold)}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(4,5,10,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:760px;max-height:90vh;overflow-y:auto}
+.modal-head{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:2}
+.modal-head h2{font-size:24px;font-weight:400}
+.modal-close{background:none;color:var(--muted);font-size:20px;transition:color var(--t)}
+.modal-close:hover{color:var(--red)}
+.modal-body{padding:28px}
+.modal-section{margin-bottom:28px}
+.modal-section h3{font-size:16px;font-weight:500;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);color:var(--off)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid.cols3{grid-template-columns:1fr 1fr 1fr}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:500}
+.form-control{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;color:var(--white);font-size:14px;outline:none;transition:border-color var(--t);width:100%}
+.form-control:focus{border-color:var(--border2)}
+.form-control::placeholder{color:var(--muted)}
+textarea.form-control{resize:vertical;min-height:90px}
+select.form-control option{background:var(--bg3)}
+.form-full{grid-column:1/-1}
+.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--radius-lg);padding:36px;text-align:center;cursor:pointer;transition:all var(--t);background:rgba(201,168,112,0.03)}
+.upload-zone:hover{background:rgba(201,168,112,0.07);border-color:var(--gold)}
+.upload-zone i{font-size:32px;color:var(--gold-dk);margin-bottom:10px;display:block}
+.upload-zone p{font-size:14px;color:var(--off);margin-bottom:4px}
+.upload-zone span{font-size:12px;color:var(--muted)}
+.modal-footer{padding:20px 28px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--bg2)}
+.btn-cancel{background:none;border:1px solid var(--border);color:var(--off);padding:11px 24px;border-radius:var(--radius);font-size:14px;transition:all var(--t)}
+.btn-cancel:hover{border-color:var(--border2);color:var(--white)}
+.btn-publish{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;padding:11px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;transition:all var(--t)}
+.btn-publish:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,112,0.3)}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.activity-feed{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px}
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.activity-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.activity-icon.view{background:rgba(75,142,240,0.15);color:var(--blue)}
+.activity-icon.lead{background:rgba(60,185,122,0.15);color:var(--green)}
+.activity-icon.sale{background:rgba(201,168,112,0.15);color:var(--gold)}
+.activity-icon.new{background:rgba(139,92,246,0.15);color:var(--purple)}
+.activity-icon.whatsapp{background:rgba(37,211,102,0.12);color:#25D366}
+.activity-text{flex:1;min-width:0}
+.activity-text p{font-size:13px;color:var(--off);line-height:1.5}
+.activity-time{font-size:11px;color:var(--muted);margin-top:2px}
+.sparkline-row{display:flex;align-items:flex-end;gap:3px;height:48px}
+.spark-bar{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--gold-dk),var(--gold));opacity:0.7;transition:opacity var(--t)}
+.spark-bar:hover{opacity:1}
+.agent-perf-list{display:flex;flex-direction:column;gap:12px}
+.agent-perf-item{display:flex;align-items:center;gap:12px}
+.agent-perf-item img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.agent-perf-info{flex:1;min-width:0}
+.agent-perf-name{font-size:13px;font-weight:500;margin-bottom:4px}
+.perf-bar-wrap{height:4px;background:var(--border);border-radius:2px;flex:1}
+.perf-bar{height:100%;border-radius:2px;background:linear-gradient(to right,var(--gold-dk),var(--gold))}
+.agent-perf-val{font-size:13px;color:var(--gold);font-weight:600;white-space:nowrap}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--card2);border:1px solid var(--border2);border-radius:50px;padding:12px 22px;font-size:14px;color:var(--white);z-index:600;display:flex;align-items:center;gap:10px;transform:translateY(80px);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);opacity:0}
+.toast.show{transform:translateY(0);opacity:1}
+.toast i{color:var(--green)}
+.mob-menu-btn{display:none;position:fixed;bottom:20px;left:20px;z-index:150;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#0A0B10;font-size:18px;box-shadow:0 4px 20px rgba(201,168,112,0.4)}
+@media(max-width:1024px){.stats-row{grid-template-columns:repeat(2,1fr)}.charts-row{grid-template-columns:1fr}.leads-grid{grid-template-columns:1fr 1fr}.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.mob-open{transform:translateX(0)}.main{margin-left:0}.mob-menu-btn{display:flex;align-items:center;justify-content:center}.topbar{padding:14px 16px}.page-panel{padding:20px 16px}.stats-row{grid-template-columns:1fr 1fr}.leads-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid.cols3{grid-template-columns:1fr}.topbar-search{display:none}.charts-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-icon">L</div>Luxora<span class="sidebar-badge">Admin</span></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><i class="fas fa-chart-pie"></i> Dashboard</div>
+    <div class="nav-item" onclick="showPage('listings',this)"><i class="fas fa-building"></i> Listings <span class="nav-badge gold">47</span></div>
+    <div class="nav-item" onclick="showPage('leads',this)"><i class="fas fa-fire"></i> Leads <span class="nav-badge">12</span></div>
+    <div class="nav-item" onclick="showPage('agents',this)"><i class="fas fa-users"></i> Agents</div>
+    <div class="nav-section-label">Analytics</div>
+    <div class="nav-item" onclick="showPage('analytics',this)"><i class="fas fa-chart-line"></i> Analytics</div>
+    <div class="nav-section-label">Settings</div>
+    <div class="nav-item" onclick="showToast('Opening settings…')"><i class="fas fa-gear"></i> Site settings</div>
+    <div class="nav-item" onclick="showToast('Notifications page…')"><i class="fas fa-bell"></i> Notifications</div>
+    <div class="nav-item" onclick="window.location.href='luxora-realty.html'"><i class="fas fa-arrow-up-right-from-square"></i> View website</div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&q=80" alt="Admin">
+      <div class="sidebar-user-info"><div class="sidebar-user-name">Adaeze Okonkwo</div><div class="sidebar-user-role">Super Admin</div></div>
+      <button class="logout-btn" onclick="window.location.href='login.html'"><i class="fas fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search anything…"></div>
+    <div class="topbar-actions">
+      <button class="icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn"><i class="fas fa-envelope"></i></button>
+      <button class="btn-add" onclick="openModal()"><i class="fas fa-plus"></i> Add Listing</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page-panel active" id="page-dashboard">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap gold"><i class="fas fa-building"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i> 8.2%</div></div><div class="stat-val">47</div><div class="stat-label">Active Listings</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="fas fa-fire"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i> 23.1%</div></div><div class="stat-val">12</div><div class="stat-label">New Leads Today</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="fas fa-eye"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i> 14.7%</div></div><div class="stat-val">3,841</div><div class="stat-label">Page Views (7d)</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="fas fa-naira-sign"></i></div><div class="stat-trend down"><i class="fas fa-arrow-down"></i> 2.3%</div></div><div class="stat-val">₦2.4B</div><div class="stat-label">Portfolio Value</div></div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Revenue & Inquiries</div><div class="chart-period"><button class="period-btn">1M</button><button class="period-btn active">3M</button><button class="period-btn">6M</button><button class="period-btn">1Y</button></div></div>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="chart-legend"><div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Revenue</div><div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,112,0.3)"></div>Inquiries</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Listing Types</div></div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--bg3)" stroke-width="14"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--gold)" stroke-width="14" stroke-dasharray="95 144" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--blue)" stroke-width="14" stroke-dasharray="55 184" stroke-dashoffset="-95" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--green)" stroke-width="14" stroke-dasharray="30 209" stroke-dashoffset="-150" transform="rotate(-90 50 50)"/>
+            <text x="50" y="46" text-anchor="middle" font-size="13" fill="var(--white)" font-family="Cormorant Garamond,serif" font-weight="600">47</text>
+            <text x="50" y="58" text-anchor="middle" font-size="7" fill="var(--muted)" font-family="Outfit,sans-serif">listings</text>
+          </svg>
+        </div>
+        <div class="donut-items">
+          <div class="donut-item"><div class="donut-item-left"><div class="donut-dot" style="background:var(--gold)"></div>For Sale</div><div class="donut-pct">40%</div></div>
+          <div class="donut-item"><div class="donut-item-left"><div class="donut-dot" style="background:var(--blue)"></div>For Rent</div><div class="donut-pct">23%</div></div>
+          <div class="donut-item"><div class="donut-item-left"><div class="donut-dot" style="background:var(--green)"></div>Short-let</div><div class="donut-pct">13%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="charts-row">
+      <div class="table-card" style="margin-bottom:0">
+        <div class="table-header"><div class="table-title">Recent Leads</div><button class="row-btn primary" onclick="showPage('leads',document.querySelectorAll('.nav-item')[2])">View all</button></div>
+        <table><thead><tr><th>Contact</th><th>Property interest</th><th>Source</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentLeadsBody"></tbody></table>
+      </div>
+      <div class="activity-feed">
+        <div style="font-size:17px;font-weight:500;margin-bottom:16px">Live Activity</div>
+        <div id="activityFeed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="page-panel" id="page-listings">
+    <div class="table-card">
+      <div class="table-header"><div class="table-title">All Properties</div><div class="table-controls"><div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="Search listings…" oninput="filterListings(this.value)"></div><button class="tbl-filter"><i class="fas fa-filter"></i> Filter</button><button class="btn-add" onclick="openModal()"><i class="fas fa-plus"></i> Add</button></div></div>
+      <table><thead><tr><th><input type="checkbox" style="accent-color:var(--gold)"></th><th>Property</th><th>Location</th><th>Price</th><th>Type</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead><tbody id="listingsBody"></tbody></table>
+      <div class="tbl-footer"><div class="tbl-info">Showing 1-9 of 47 properties</div><div class="tbl-pages"><button class="pg-btn"><i class="fas fa-chevron-left"></i></button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">3</button><button class="pg-btn"><i class="fas fa-chevron-right"></i></button></div></div>
+    </div>
+  </div>
+
+  <!-- LEADS -->
+  <div class="page-panel" id="page-leads">
+    <div class="stats-row" style="margin-bottom:24px">
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="fas fa-fire"></i></div></div><div class="stat-val">5</div><div class="stat-label">Hot leads</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap gold"><i class="fas fa-thermometer-half"></i></div></div><div class="stat-val">8</div><div class="stat-label">Warm leads</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="fas fa-snowflake"></i></div></div><div class="stat-val">14</div><div class="stat-label">Cold leads</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="fas fa-handshake"></i></div></div><div class="stat-val">3</div><div class="stat-label">Deals closing</div></div>
+    </div>
+    <div class="leads-grid" id="leadsGrid"></div>
+  </div>
+
+  <!-- AGENTS -->
+  <div class="page-panel" id="page-agents">
+    <div class="table-card">
+      <div class="table-header"><div class="table-title">Agent Management</div><div class="table-controls"><button class="btn-add"><i class="fas fa-plus"></i> Add Agent</button></div></div>
+      <table><thead><tr><th>Agent</th><th>Role</th><th>Listings</th><th>Deals</th><th>Revenue</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody id="agentsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="page-panel" id="page-analytics">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="fas fa-eye"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i> 18.4%</div></div><div class="stat-val">24,382</div><div class="stat-label">Total views (30d)</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="fas fa-users"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i> 11.2%</div></div><div class="stat-val">6,814</div><div class="stat-label">Unique visitors</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap gold"><i class="fas fa-percent"></i></div><div class="stat-trend down"><i class="fas fa-arrow-down"></i> 3.1%</div></div><div class="stat-val">4.7%</div><div class="stat-label">Conversion rate</div></div>
+      <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="fas fa-clock"></i></div></div><div class="stat-val">4:32</div><div class="stat-label">Avg. session time</div></div>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card"><div class="chart-header"><div class="chart-title">Traffic — last 30 days</div></div><div class="sparkline-row" id="sparkline"></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px"><span>1 May</span><span>15 May</span><span>27 May</span></div></div>
+      <div class="chart-card"><div class="chart-header"><div class="chart-title">Traffic sources</div></div><div style="display:flex;flex-direction:column;gap:12px;margin-top:8px" id="trafficSources"></div></div>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card"><div class="chart-header"><div class="chart-title">Top viewed listings</div></div><table style="width:100%"><thead><tr><th style="padding:8px 0;font-size:11px;color:var(--muted);text-align:left">Property</th><th style="padding:8px 0;font-size:11px;color:var(--muted);text-align:right">Views</th><th style="padding:8px 0;font-size:11px;color:var(--muted);text-align:right">Inquiries</th></tr></thead><tbody id="topListings"></tbody></table></div>
+      <div class="chart-card"><div class="chart-header"><div class="chart-title">Agent performance</div></div><div class="agent-perf-list" id="agentPerf"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="maybeCloseModal(event)">
+  <div class="modal">
+    <div class="modal-head"><h2>Add New Listing</h2><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="modal-section"><h3>Basic information</h3>
+        <div class="form-grid"><div class="form-field form-full"><label>Property title</label><input class="form-control" type="text" placeholder="e.g. Waterfront Duplex Villa, Banana Island"></div><div class="form-field"><label>Property type</label><select class="form-control"><option>Detached Villa</option><option>Apartment</option><option>Duplex</option><option>Terraced</option><option>Penthouse</option><option>Land</option></select></div><div class="form-field"><label>Listing type</label><select class="form-control"><option>For Sale</option><option>For Rent</option><option>Short-let</option></select></div><div class="form-field"><label>Price (₦)</label><input class="form-control" type="number" placeholder="250000000"></div><div class="form-field"><label>Negotiable?</label><select class="form-control"><option>Yes</option><option>No</option></select></div><div class="form-field form-full"><label>Description</label><textarea class="form-control" placeholder="Describe the property…"></textarea></div></div>
+      </div>
+      <div class="modal-section"><h3>Location</h3>
+        <div class="form-grid"><div class="form-field"><label>Area</label><select class="form-control"><option>Banana Island</option><option>Victoria Island</option><option>Ikoyi</option><option>Lekki Phase 1</option><option>Lekki Phase 2</option><option>Oniru</option><option>Ajah</option></select></div><div class="form-field"><label>Full address</label><input class="form-control" type="text" placeholder="Street address"></div><div class="form-field"><label>Google Maps link</label><input class="form-control" type="url" placeholder="https://maps.google.com/…"></div><div class="form-field"><label>Nearest landmark</label><input class="form-control" type="text" placeholder="e.g. Near Shoprite Lekki"></div></div>
+      </div>
+      <div class="modal-section"><h3>Specifications</h3>
+        <div class="form-grid cols3"><div class="form-field"><label>Bedrooms</label><input class="form-control" type="number" placeholder="0"></div><div class="form-field"><label>Bathrooms</label><input class="form-control" type="number" placeholder="0"></div><div class="form-field"><label>Parking bays</label><input class="form-control" type="number" placeholder="0"></div><div class="form-field"><label>Built area (sqm)</label><input class="form-control" type="number" placeholder="0"></div><div class="form-field"><label>Land area (sqm)</label><input class="form-control" type="number" placeholder="0"></div><div class="form-field"><label>Year built</label><input class="form-control" type="number" placeholder="2024"></div><div class="form-field"><label>Title deed</label><select class="form-control"><option>C of O</option><option>Deed of Assignment</option><option>Governor's Consent</option><option>Gazette</option></select></div><div class="form-field"><label>Assigned agent</label><select class="form-control"><option>Adaeze Okonkwo</option><option>Emeka Chukwudi</option><option>Fatima Al-Hassan</option><option>Tunde Adeyemi</option></select></div><div class="form-field"><label>Status</label><select class="form-control"><option>Active</option><option>Pending</option><option>Sold</option><option>Rented</option></select></div></div>
+      </div>
+      <div class="modal-section"><h3>Photos</h3><div class="upload-zone"><i class="fas fa-cloud-arrow-up"></i><p>Drop photos here or click to upload</p><span>JPG, PNG or WebP · Max 5MB per image · Up to 20 images</span></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-cancel" style="border-color:var(--border2);color:var(--gold)">Save draft</button><button class="btn-publish" onclick="publishListing()"><i class="fas fa-rocket"></i> Publish listing</button></div>
+  </div>
+</div>
+
+<button class="mob-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script>
+const listings=[{img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200',name:'Waterfront Duplex Villa',loc:'Banana Island',price:'₦680,000,000',type:'For Sale',status:'active',views:'1,284'},{img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=200',name:'Modern 3-Bed Penthouse',loc:'Victoria Island',price:'₦4,500,000/mo',type:'For Rent',status:'active',views:'847'},{img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=200',name:'Contemporary Detached Home',loc:'Ikoyi',price:'₦285,000,000',type:'For Sale',status:'pending',views:'632'},{img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=200',name:'Luxury Pool-Side Apartment',loc:'Lekki Ph 1',price:'₦180,000/night',type:'Short-let',status:'active',views:'423'},{img:'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=200',name:'Palatial Corner Mansion',loc:'Old Ikoyi',price:'₦450,000,000',type:'For Sale',status:'sold',views:'2,101'},{img:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=200',name:'Executive 2-Bed Apt',loc:'Oniru Estate',price:'₦2,800,000/mo',type:'For Rent',status:'active',views:'314'},{img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=200',name:'Smart Terraced House',loc:'Lekki Ph 2',price:'₦165,000,000',type:'For Sale',status:'active',views:'218'},{img:'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=200',name:'Cozy Studio VI',loc:'Victoria Island',price:'₦120,000/night',type:'Short-let',status:'active',views:'197'},{img:'https://images.unsplash.com/photo-1598228723793-52759bba239c?w=200',name:'Elegant 4-Bed Duplex',loc:'Ikoyi',price:'₦3,500,000/mo',type:'For Rent',status:'rented',views:'541'}];
+const leads=[{name:'Chidi Obi',phone:'+234 812 345 6789',email:'chidi@email.com',prop:'Waterfront Duplex Villa',source:'WhatsApp',status:'hot',time:'2 mins ago',budget:'₦600M–₦800M',tags:['Buyer','Diaspora']},{name:'Mrs Folake Badmus',phone:'+234 803 456 7890',email:'folake@corp.ng',prop:'Modern 3-Bed Penthouse',source:'Website form',status:'warm',time:'18 mins ago',budget:'₦4M–₦6M/mo',tags:['Tenant','Corporate']},{name:'James Eze',phone:'+44 7911 123456',email:'j.eze@gmail.com',prop:'Contemporary Detached Home',source:'Google Ads',status:'hot',time:'34 mins ago',budget:'₦250M–₦350M',tags:['Buyer','UK-based']},{name:'Amara Nwosu',phone:'+234 907 123 4567',email:'amara@outlook.com',prop:'Luxury Pool-Side Apt',source:'Instagram',status:'warm',time:'1 hr ago',budget:'₦150K–₦250K/n',tags:['Short-let','Event']},{name:'Emeka Dike',phone:'+234 815 234 5678',email:'emeka.dike@corp.com',prop:'Palatial Corner Mansion',source:'Referral',status:'hot',time:'2 hrs ago',budget:'₦400M+',tags:['Buyer','CEO']},{name:'Ngozi Peters',phone:'+1 617 555 0123',email:'ngozi@boston.edu',prop:'Executive 2-Bed Apt',source:'Website',status:'cold',time:'3 hrs ago',budget:'₦2.5M–₦3.5M/mo',tags:['Tenant','Student']}];
+const agents=[{img:'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100',name:'Adaeze Okonkwo',role:'Senior Property Consultant',listings:14,deals:84,revenue:'₦3.2B',rating:'4.9',status:'active'},{img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',name:'Emeka Chukwudi',role:'Luxury Homes Specialist',listings:9,deals:62,revenue:'₦2.1B',rating:'4.8',status:'active'},{img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100',name:'Fatima Al-Hassan',role:'Investment Advisor',listings:18,deals:97,revenue:'₦4.7B',rating:'5.0',status:'active'},{img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100',name:'Tunde Adeyemi',role:'Commercial Real Estate',listings:6,deals:53,revenue:'₦1.6B',rating:'4.7',status:'away'}];
+const activities=[{icon:'eye',cls:'view',text:'<strong>James Eze</strong> viewed Waterfront Duplex Villa',time:'2 min ago'},{icon:'fire',cls:'lead',text:'New lead from <strong>WhatsApp</strong> — Chidi Obi',time:'4 min ago'},{icon:'fa-brands fa-whatsapp',cls:'whatsapp',text:'<strong>Folake Badmus</strong> sent WhatsApp message',time:'12 min ago'},{icon:'eye',cls:'view',text:'<strong>Anonymous</strong> viewed Lekki Terraced House',time:'18 min ago'},{icon:'plus',cls:'new',text:'New listing — <strong>Cozy Studio VI</strong>',time:'1 hr ago'},{icon:'handshake',cls:'sale',text:'Deal closed: Palatial Mansion <strong>₦450M</strong>',time:'3 hrs ago'}];
+
+function renderListings(data=listings){const sm={active:'sp-active',pending:'sp-pending',sold:'sp-sold',rented:'sp-rented'};document.getElementById('listingsBody').innerHTML=data.map(l=>`<tr><td><input type="checkbox" style="accent-color:var(--gold)"></td><td><div class="td-img"><img src="${l.img}&q=60" loading="lazy"><div><div class="td-name">${l.name}</div><div class="td-sub">${l.type}</div></div></div></td><td><span style="font-size:14px;color:var(--off)">${l.loc}</span></td><td><span style="font-size:14px;font-weight:500">${l.price}</span></td><td><span style="font-size:12px;color:var(--muted)">${l.type}</span></td><td><span class="status-pill ${sm[l.status]||'sp-closed'}">${l.status.charAt(0).toUpperCase()+l.status.slice(1)}</span></td><td><span style="color:var(--off)">${l.views}</span></td><td><div class="row-actions"><button class="row-btn" onclick="showToast('Edit form opening…')"><i class="fas fa-pen"></i> Edit</button><button class="row-btn" onclick="window.open('property-detail.html')"><i class="fas fa-eye"></i></button><button class="row-btn danger" onclick="this.closest('tr').style.opacity='0.3';setTimeout(()=>this.closest('tr').remove(),300);showToast('Listing removed')"><i class="fas fa-trash"></i></button></div></td></tr>`).join('');}
+function filterListings(q){renderListings(listings.filter(l=>l.name.toLowerCase().includes(q.toLowerCase())||l.loc.toLowerCase().includes(q.toLowerCase())));}
+function renderLeads(){const sc={hot:'ls-hot',warm:'ls-warm',cold:'ls-cold'};const sl={hot:'🔥 Hot',warm:'🌡 Warm',cold:'❄ Cold'};document.getElementById('leadsGrid').innerHTML=leads.map(l=>`<div class="lead-card"><div class="lead-top"><div class="lead-info"><h4>${l.name}</h4><p>${l.phone}</p></div><div class="lead-score ${sc[l.status]}">${sl[l.status]}</div></div><div class="lead-prop"><i class="fas fa-building"></i>${l.prop}</div><div class="lead-meta">${l.tags.map(t=>`<span class="lead-tag">${t}</span>`).join('')}<span class="lead-tag">${l.source}</span></div><div style="font-size:13px;color:var(--off);margin-bottom:8px">Budget: <strong style="color:var(--gold)">${l.budget}</strong></div><div class="lead-time"><i class="fas fa-clock"></i>${l.time}</div><div class="lead-btns"><button class="lead-btn lb-wa"><i class="fab fa-whatsapp"></i>WhatsApp</button><button class="lead-btn lb-call"><i class="fas fa-phone"></i>Call</button><button class="lead-btn lb-mark" onclick="showToast('Lead marked closed')"><i class="fas fa-check"></i></button></div></div>`).join('');}
+function renderAgents(){document.getElementById('agentsBody').innerHTML=agents.map(a=>`<tr><td><div class="td-avatar"><img src="${a.img}&q=60" loading="lazy"><div><div class="td-name">${a.name}</div><div class="td-sub">${a.role}</div></div></div></td><td><span style="font-size:13px;color:var(--muted)">${a.role}</span></td><td>${a.listings}</td><td>${a.deals}</td><td style="color:var(--gold);font-weight:500">${a.revenue}</td><td><span style="color:var(--gold)">★ ${a.rating}</span></td><td><span class="status-pill ${a.status==='active'?'sp-active':'sp-pending'}">${a.status}</span></td><td><div class="row-actions"><button class="row-btn primary">Edit</button><button class="row-btn">Profile</button></div></td></tr>`).join('');}
+function renderRecentLeads(){const sc={hot:'sp-new',warm:'sp-pending',cold:'sp-closed'};document.getElementById('recentLeadsBody').innerHTML=leads.slice(0,5).map(l=>`<tr><td><div class="td-avatar"><div style="width:34px;height:34px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--gold);flex-shrink:0">${l.name.charAt(0)}</div><div><div class="td-name">${l.name}</div><div class="td-sub">${l.email}</div></div></div></td><td><span style="font-size:13px;color:var(--gold)">${l.prop.length>26?l.prop.slice(0,26)+'…':l.prop}</span></td><td><span class="lead-tag" style="font-size:12px">${l.source}</span></td><td><span class="status-pill ${sc[l.status]}">${l.status}</span></td><td><div class="row-actions"><button class="row-btn primary" onclick="showToast('Opening lead…')">View</button><button class="row-btn"><i class="fab fa-whatsapp"></i></button></div></td></tr>`).join('');}
+function renderActivity(){document.getElementById('activityFeed').innerHTML=activities.map(a=>`<div class="activity-item"><div class="activity-icon ${a.cls}"><i class="fas fa-${a.icon}"></i></div><div class="activity-text"><p>${a.text}</p><div class="activity-time">${a.time}</div></div></div>`).join('');}
+function renderBarChart(){const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const revenue=[42,58,35,70,88,62,95,74,85,102,78,96];const inquiries=[28,35,22,48,60,44,65,50,58,72,55,68];const max=Math.max(...revenue);document.getElementById('barChart').innerHTML=months.map((m,i)=>`<div class="bar-group"><div class="bar-wrap" style="align-items:flex-end"><div class="bar primary" style="height:${revenue[i]/max*100}%"></div><div class="bar secondary" style="height:${inquiries[i]/max*100}%"></div></div><div class="bar-label">${m}</div></div>`).join('');}
+function renderSparkline(){const vals=Array.from({length:30},()=>Math.floor(Math.random()*800)+200);const max=Math.max(...vals);document.getElementById('sparkline').innerHTML=vals.map(v=>`<div class="spark-bar" style="height:${v/max*100}%"></div>`).join('');}
+function renderTrafficSources(){const s=[{name:'Organic search',pct:42,color:'var(--gold)'},{name:'Direct',pct:28,color:'var(--blue)'},{name:'Social media',pct:18,color:'var(--green)'},{name:'Paid ads',pct:9,color:'var(--purple)'},{name:'Referral',pct:3,color:'var(--muted)'}];document.getElementById('trafficSources').innerHTML=s.map(x=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--off)">${x.name}</span><span style="color:var(--white);font-weight:500">${x.pct}%</span></div><div style="height:4px;background:var(--border);border-radius:2px"><div style="height:100%;width:${x.pct}%;background:${x.color};border-radius:2px"></div></div></div>`).join('');}
+function renderTopListings(){document.getElementById('topListings').innerHTML=listings.slice(0,5).map((l,i)=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;font-size:13px;color:var(--off)">${i+1}. ${l.name.length>30?l.name.slice(0,30)+'…':l.name}</td><td style="padding:10px 0;text-align:right;font-size:13px;color:var(--white);font-weight:500">${l.views}</td><td style="padding:10px 0;text-align:right;font-size:13px;color:var(--gold)">${Math.floor(Math.random()*20)+2}</td></tr>`).join('');}
+function renderAgentPerf(){const max=Math.max(...agents.map(a=>a.deals));document.getElementById('agentPerf').innerHTML=agents.map(a=>`<div class="agent-perf-item"><img src="${a.img}&q=60" loading="lazy"><div style="flex:1;min-width:0"><div class="agent-perf-name">${a.name}</div><div style="display:flex;align-items:center;gap:8px"><div class="perf-bar-wrap"><div class="perf-bar" style="width:${a.deals/max*100}%"></div></div></div></div><div class="agent-perf-val">${a.deals} deals</div></div>`).join('');}
+function showPage(id,el){document.querySelectorAll('.page-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');if(el)el.classList.add('active');const t={dashboard:'Dashboard',listings:'All Listings',leads:'Lead Management',agents:'Agent Management',analytics:'Analytics'};document.getElementById('topbarTitle').textContent=t[id]||'Dashboard';if(id==='listings')renderListings();if(id==='leads')renderLeads();if(id==='agents')renderAgents();if(id==='analytics'){renderSparkline();renderTrafficSources();renderTopListings();renderAgentPerf();}document.getElementById('sidebar').classList.remove('mob-open');}
+function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function maybeCloseModal(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function publishListing(){closeModal();showToast('Listing published successfully!');}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('mob-open');}
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+document.querySelectorAll('.period-btn').forEach(btn=>{btn.addEventListener('click',()=>{btn.closest('.chart-period').querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');});});
+renderListings();renderRecentLeads();renderActivity();renderBarChart();
+</script>
+</body>
+</html>
