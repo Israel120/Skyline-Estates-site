@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Properties — Luxora Realty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg:#08090F; --bg2:#0E1018; --bg3:#141823; --card:#1A1F2E; --card2:#1F2538;
+  --gold:#C9A870; --gold-lt:#E8C98A; --gold-dk:#A6844E;
+  --white:#F4F0EA; --off:#C8C2B6; --muted:#6B7280;
+  --border:rgba(255,255,255,0.07); --border2:rgba(201,168,112,0.25);
+  --green:#3CB97A; --red:#E05555; --blue:#4B8EF0;
+  --radius:12px; --radius-lg:18px;
+  --transition:0.28s cubic-bezier(0.4,0,0.2,1);
+  --sidebar:300px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:'Outfit',sans-serif}
+input,select{font-family:'Outfit',sans-serif}
+
+/* ===== NAV ===== */
+.nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 5%;background:rgba(8,9,15,0.96);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:15px;color:#0A0B10;font-weight:700;font-family:'Cormorant Garamond',serif}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;color:var(--off);transition:color var(--transition)}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;padding:9px 22px;border-radius:50px;font-size:13px;font-weight:600;transition:all var(--transition);box-shadow:0 4px 16px rgba(201,168,112,0.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,112,0.4)}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--gold);padding:8px 20px;border-radius:50px;font-size:13px;transition:all var(--transition)}
+.btn-ghost:hover{background:rgba(201,168,112,0.08)}
+
+/* ===== SEARCH HERO BAR ===== */
+.search-hero{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:24px 5%;
+}
+.search-hero-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-type-tabs{display:flex;gap:6px}
+.stype-tab{padding:9px 20px;border-radius:50px;font-size:13px;font-weight:500;border:1px solid var(--border);color:var(--muted);background:none;transition:all var(--transition)}
+.stype-tab.active{background:var(--gold);color:#0A0B10;border-color:var(--gold)}
+.stype-tab:hover:not(.active){color:var(--off);border-color:var(--border2)}
+.search-input-wrap{flex:1;min-width:220px;position:relative}
+.search-input-wrap i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.search-input-wrap input{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:50px;padding:12px 18px 12px 42px;
+  color:var(--white);font-size:14px;outline:none;
+  transition:border-color var(--transition)
+}
+.search-input-wrap input:focus{border-color:var(--border2)}
+.search-input-wrap input::placeholder{color:var(--muted)}
+.search-go{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;padding:12px 28px;border-radius:50px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;transition:all var(--transition)}
+.search-go:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,112,0.35)}
+
+/* ===== LAYOUT ===== */
+.page-body{display:flex;min-height:calc(100vh - 130px)}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--bg2);border-right:1px solid var(--border);
+  padding:28px 0;overflow-y:auto;position:sticky;
+  top:130px;height:calc(100vh - 130px);
+}
+.sidebar-section{padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sidebar-section:last-child{border-bottom:none;margin-bottom:0}
+.sidebar-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.filter-group{display:flex;flex-direction:column;gap:8px}
+.filter-checkbox{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 0}
+.filter-checkbox input[type=checkbox]{display:none}
+.cb-box{
+  width:18px;height:18px;border-radius:4px;border:1px solid var(--border2);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);background:transparent
+}
+.filter-checkbox input:checked ~ .cb-box{background:var(--gold);border-color:var(--gold)}
+.filter-checkbox input:checked ~ .cb-box::after{content:'✓';font-size:11px;color:#0A0B10;font-weight:700}
+.cb-label{font-size:13px;color:var(--off);transition:color var(--transition)}
+.filter-checkbox:hover .cb-label{color:var(--white)}
+.price-range-wrap{display:flex;flex-direction:column;gap:12px}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.price-input{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:10px 12px;
+  color:var(--white);font-size:13px;width:100%;outline:none;
+  transition:border-color var(--transition)
+}
+.price-input:focus{border-color:var(--border2)}
+.price-input::placeholder{color:var(--muted)}
+.range-slider{-webkit-appearance:none;width:100%;height:3px;background:linear-gradient(to right,var(--gold) 0%,var(--gold) 60%,var(--border) 60%);border-radius:2px;outline:none}
+.range-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);cursor:pointer}
+.beds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bed-btn{
+  padding:9px 4px;border-radius:var(--radius);border:1px solid var(--border);
+  background:none;color:var(--muted);font-size:13px;font-weight:500;
+  transition:all var(--transition);text-align:center
+}
+.bed-btn.active{background:rgba(201,168,112,0.15);border-color:var(--border2);color:var(--gold)}
+.bed-btn:hover:not(.active){border-color:var(--border2);color:var(--off)}
+.amenity-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.amenity-btn{
+  padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);
+  background:none;color:var(--muted);font-size:12px;
+  transition:all var(--transition);display:flex;align-items:center;gap:6px
+}
+.amenity-btn.active{background:rgba(201,168,112,0.12);border-color:var(--border2);color:var(--gold)}
+.amenity-btn:hover:not(.active){color:var(--off);border-color:rgba(255,255,255,0.12)}
+.sidebar-actions{display:flex;flex-direction:column;gap:8px;padding:0 24px}
+.reset-btn{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  padding:11px;border-radius:var(--radius);font-size:13px;
+  transition:all var(--transition);width:100%
+}
+.reset-btn:hover{border-color:var(--border2);color:var(--off)}
+.apply-btn{
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;
+  padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;
+  transition:all var(--transition);width:100%
+}
+.apply-btn:hover{box-shadow:0 6px 20px rgba(201,168,112,0.3)}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{flex:1;padding:24px 32px;min-width:0}
+.results-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px
+}
+.results-count{font-size:14px;color:var(--off)}
+.results-count strong{color:var(--white);font-size:16px}
+.results-controls{display:flex;align-items:center;gap:12px}
+.sort-select{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:9px 14px;color:var(--off);
+  font-size:13px;font-family:'Outfit',sans-serif;outline:none;
+  transition:border-color var(--transition);cursor:pointer
+}
+.sort-select:focus{border-color:var(--border2)}
+.sort-select option{background:var(--bg3)}
+.view-toggle{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:4px}
+.view-btn{
+  padding:7px 12px;border-radius:8px;background:none;color:var(--muted);
+  font-size:14px;transition:all var(--transition)
+}
+.view-btn.active{background:var(--bg3);color:var(--gold)}
+.map-toggle-btn{
+  display:flex;align-items:center;gap:8px;padding:9px 18px;
+  border-radius:var(--radius);border:1px solid var(--border);
+  background:none;color:var(--off);font-size:13px;
+  transition:all var(--transition)
+}
+.map-toggle-btn:hover,.map-toggle-btn.active{border-color:var(--border2);color:var(--gold);background:rgba(201,168,112,0.08)}
+.map-toggle-btn i{font-size:14px}
+
+/* Active filters */
+.active-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(201,168,112,0.1);border:1px solid var(--border2);
+  border-radius:50px;padding:5px 12px;font-size:12px;color:var(--gold)
+}
+.filter-pill button{background:none;color:var(--gold-dk);font-size:12px;padding:0;line-height:1;opacity:0.7;transition:opacity var(--transition)}
+.filter-pill button:hover{opacity:1}
+
+/* Map view */
+.map-panel{
+  width:0;overflow:hidden;transition:width 0.4s ease;
+  background:var(--card);border-radius:var(--radius-lg);
+  border:1px solid var(--border);position:sticky;top:154px;
+  height:calc(100vh - 180px);flex-shrink:0
+}
+.map-panel.open{width:420px;margin-left:20px}
+.map-placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;color:var(--muted);
+}
+.map-placeholder i{font-size:48px;color:var(--border2)}
+.map-placeholder p{font-size:14px;text-align:center;max-width:180px;line-height:1.6}
+.map-grid{
+  position:absolute;inset:0;opacity:0.08;
+  background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);
+  background-size:40px 40px
+}
+.map-pin{
+  position:absolute;background:var(--gold);color:#0A0B10;
+  padding:5px 10px;border-radius:50px;font-size:11px;font-weight:700;
+  white-space:nowrap;cursor:pointer;transition:all var(--transition);
+  box-shadow:0 4px 16px rgba(201,168,112,0.3)
+}
+.map-pin::after{
+  content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:6px solid transparent;
+  border-right:6px solid transparent;border-top:6px solid var(--gold)
+}
+.map-pin:hover{transform:scale(1.1);z-index:10}
+
+/* ===== LISTINGS GRID ===== */
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.listings-grid.list-view{grid-template-columns:1fr}
+
+/* Card */
+.prop-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;
+  transition:all var(--transition);animation:fadeUp 0.4s ease backwards
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.prop-card:hover{transform:translateY(-4px);border-color:rgba(201,168,112,0.2);box-shadow:0 16px 48px rgba(0,0,0,0.4)}
+
+/* List view card */
+.list-view .prop-card{display:flex;flex-direction:row}
+.list-view .prop-img-wrap{width:280px;flex-shrink:0;height:auto}
+.list-view .prop-body{display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px;flex:1}
+.list-view .prop-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.list-view .prop-features{gap:24px}
+
+.prop-img-wrap{position:relative;height:210px;overflow:hidden}
+.prop-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.prop-card:hover .prop-img-wrap img{transform:scale(1.05)}
+.prop-badge{
+  position:absolute;top:12px;left:12px;
+  padding:4px 11px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase
+}
+.prop-badge.sale{background:var(--gold);color:#0A0B10}
+.prop-badge.rent{background:rgba(75,142,240,0.2);color:var(--blue);border:1px solid rgba(75,142,240,0.3)}
+.prop-badge.shortlet{background:rgba(60,185,122,0.18);color:var(--green);border:1px solid rgba(60,185,122,0.3)}
+.prop-badge.new{background:var(--green);color:#fff}
+.prop-fav{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(8,9,15,0.7);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--muted);transition:all var(--transition)
+}
+.prop-fav:hover,.prop-fav.on{color:var(--red);background:rgba(224,85,85,0.15)}
+.prop-img-count{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(8,9,15,0.75);backdrop-filter:blur(6px);
+  padding:4px 10px;border-radius:50px;font-size:11px;color:var(--off);
+  display:flex;align-items:center;gap:5px
+}
+.prop-body{padding:18px 20px 20px}
+.prop-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.prop-price{font-size:20px;font-family:'Cormorant Garamond',serif;font-weight:600}
+.prop-price span{font-size:12px;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:400}
+.prop-tag{font-size:11px;color:var(--muted);background:var(--bg3);padding:3px 8px;border-radius:50px;white-space:nowrap}
+.prop-name{font-size:15px;font-weight:500;color:var(--off);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop-loc{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:16px}
+.prop-loc i{color:var(--gold);font-size:11px}
+.prop-divider{height:1px;background:var(--border);margin-bottom:14px}
+.prop-features{display:flex;gap:16px}
+.prop-feat{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.prop-feat i{color:var(--gold);font-size:12px}
+.prop-cta{display:flex;gap:8px;margin-top:14px}
+.cta-view{flex:1;background:rgba(201,168,112,0.1);border:1px solid var(--border2);color:var(--gold);padding:9px;border-radius:var(--radius);font-size:13px;font-weight:500;transition:all var(--transition)}
+.cta-view:hover{background:rgba(201,168,112,0.18)}
+.cta-contact{background:none;border:1px solid var(--border);color:var(--off);padding:9px 14px;border-radius:var(--radius);font-size:13px;transition:all var(--transition)}
+.cta-contact:hover{border-color:var(--border2);color:var(--gold)}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:48px;padding-bottom:32px}
+.page-btn{
+  width:38px;height:38px;border-radius:var(--radius);border:1px solid var(--border);
+  background:none;color:var(--muted);font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);font-family:'Outfit',sans-serif
+}
+.page-btn:hover{border-color:var(--border2);color:var(--off)}
+.page-btn.active{background:var(--gold);border-color:var(--gold);color:#0A0B10;font-weight:600}
+.page-btn.nav-pg{width:auto;padding:0 16px;gap:6px;display:flex;align-items:center}
+.page-ellipsis{color:var(--muted);width:38px;text-align:center}
+
+/* No results */
+.no-results{text-align:center;padding:80px 24px;color:var(--muted)}
+.no-results i{font-size:48px;margin-bottom:16px;display:block;color:var(--border2)}
+.no-results h3{font-size:22px;color:var(--off);margin-bottom:8px}
+.no-results p{font-size:15px}
+
+/* Mobile sidebar overlay */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;backdrop-filter:blur(4px)}
+.sidebar-overlay.open{display:block}
+.mobile-filter-btn{
+  display:none;align-items:center;gap:8px;padding:10px 18px;
+  border-radius:var(--radius);border:1px solid var(--border);
+  background:none;color:var(--off);font-size:13px
+}
+
+/* Responsive */
+@media(max-width:1100px){
+  .map-panel.open{width:340px}
+}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:-320px;top:0;bottom:0;z-index:400;transition:left 0.3s ease;height:100vh;top:0}
+  .sidebar.open{left:0}
+  .main-content{padding:20px 20px}
+  .mobile-filter-btn{display:flex}
+  .page-body{display:block}
+  .map-panel{display:none}
+}
+@media(max-width:600px){
+  .results-bar{flex-direction:column;align-items:flex-start}
+  .listings-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .search-type-tabs{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="luxora-realty.html" class="nav-logo">
+    <div class="nav-logo-icon">L</div>
+    Luxora
+  </a>
+  <ul class="nav-links">
+    <li><a href="listings.html" class="active">Properties</a></li>
+    <li><a href="#">Locations</a></li>
+    <li><a href="#">Agents</a></li>
+    <li><a href="#">Calculator</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">List property</button>
+  </div>
+</nav>
+
+<!-- SEARCH HERO BAR -->
+<div class="search-hero">
+  <div class="search-hero-inner">
+    <div class="search-type-tabs">
+      <button class="stype-tab active" data-type="all">All</button>
+      <button class="stype-tab" data-type="buy">Buy</button>
+      <button class="stype-tab" data-type="rent">Rent</button>
+      <button class="stype-tab" data-type="shortlet">Short-let</button>
+    </div>
+    <div class="search-input-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search by location, property name or keyword…">
+    </div>
+    <button class="search-go" onclick="applyFilters()">
+      <i class="fas fa-sliders"></i> Filter
+    </button>
+    <button class="mobile-filter-btn" id="mobileFilterBtn">
+      <i class="fas fa-sliders-h"></i> Filters
+    </button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Property Type</div>
+      <div class="filter-group">
+        <label class="filter-checkbox"><input type="checkbox" checked data-filter="type" value="apartment"><div class="cb-box"></div><span class="cb-label">Apartment</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="type" value="duplex"><div class="cb-box"></div><span class="cb-label">Duplex</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="type" value="villa"><div class="cb-box"></div><span class="cb-label">Detached Villa</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="type" value="terraced"><div class="cb-box"></div><span class="cb-label">Terraced House</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="type" value="penthouse"><div class="cb-box"></div><span class="cb-label">Penthouse</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="type" value="land"><div class="cb-box"></div><span class="cb-label">Land / Plot</span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Price Range (₦)</div>
+      <div class="price-range-wrap">
+        <div class="price-inputs">
+          <input class="price-input" type="text" id="priceMin" placeholder="Min" value="5,000,000">
+          <input class="price-input" type="text" id="priceMax" placeholder="Max" value="500,000,000">
+        </div>
+        <input type="range" class="range-slider" min="0" max="100" value="60" oninput="updatePriceRange(this)">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Location</div>
+      <div class="filter-group">
+        <label class="filter-checkbox"><input type="checkbox" checked data-filter="loc" value="lekki"><div class="cb-box"></div><span class="cb-label">Lekki</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="loc" value="vi"><div class="cb-box"></div><span class="cb-label">Victoria Island</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="loc" value="ikoyi"><div class="cb-box"></div><span class="cb-label">Ikoyi</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="loc" value="banana"><div class="cb-box"></div><span class="cb-label">Banana Island</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="loc" value="oniru"><div class="cb-box"></div><span class="cb-label">Oniru Estate</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="loc" value="ajah"><div class="cb-box"></div><span class="cb-label">Ajah</span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Bedrooms</div>
+      <div class="beds-grid">
+        <button class="bed-btn" data-beds="any">Any</button>
+        <button class="bed-btn active" data-beds="1">1+</button>
+        <button class="bed-btn" data-beds="2">2+</button>
+        <button class="bed-btn" data-beds="3">3+</button>
+        <button class="bed-btn" data-beds="4">4+</button>
+        <button class="bed-btn" data-beds="5">5+</button>
+        <button class="bed-btn" data-beds="6">6+</button>
+        <button class="bed-btn" data-beds="7">7+</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Amenities</div>
+      <div class="amenity-grid">
+        <button class="amenity-btn active"><i class="fas fa-swimming-pool"></i> Pool</button>
+        <button class="amenity-btn"><i class="fas fa-car"></i> Parking</button>
+        <button class="amenity-btn"><i class="fas fa-shield-alt"></i> Security</button>
+        <button class="amenity-btn"><i class="fas fa-dumbbell"></i> Gym</button>
+        <button class="amenity-btn"><i class="fas fa-wifi"></i> Fibre WiFi</button>
+        <button class="amenity-btn"><i class="fas fa-bolt"></i> 24hr Power</button>
+        <button class="amenity-btn"><i class="fas fa-water"></i> Waterfront</button>
+        <button class="amenity-btn"><i class="fas fa-tree"></i> Garden</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Furnishing</div>
+      <div class="filter-group">
+        <label class="filter-checkbox"><input type="checkbox" data-filter="furnish" value="furnished"><div class="cb-box"></div><span class="cb-label">Fully Furnished</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="furnish" value="semi"><div class="cb-box"></div><span class="cb-label">Semi-Furnished</span></label>
+        <label class="filter-checkbox"><input type="checkbox" data-filter="furnish" value="unfurnished"><div class="cb-box"></div><span class="cb-label">Unfurnished</span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="reset-btn" onclick="resetFilters()"><i class="fas fa-rotate-left"></i> &nbsp;Reset all filters</button>
+      <button class="apply-btn" onclick="applyFilters()">Show results</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Results bar -->
+    <div class="results-bar">
+      <div>
+        <div class="results-count"><strong id="resultCount">47</strong> properties found in Lagos</div>
+      </div>
+      <div class="results-controls">
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="newest">Newest first</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="area">Largest area</option>
+          <option value="popular">Most popular</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view"><i class="fas fa-grid-2"></i></button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view"><i class="fas fa-list"></i></button>
+        </div>
+        <button class="map-toggle-btn" id="mapToggle" onclick="toggleMap()">
+          <i class="fas fa-map-location-dot"></i> Map
+        </button>
+      </div>
+    </div>
+
+    <!-- Active filters -->
+    <div class="active-filters" id="activePills">
+      <div class="filter-pill">Lekki <button onclick="removePill(this)">✕</button></div>
+      <div class="filter-pill">Pool <button onclick="removePill(this)">✕</button></div>
+      <div class="filter-pill">Apartments <button onclick="removePill(this)">✕</button></div>
+    </div>
+
+    <!-- Listings + optional map -->
+    <div style="display:flex;gap:0;align-items:flex-start">
+      <div id="listingsGrid" class="listings-grid" style="flex:1;min-width:0"></div>
+      <!-- MAP -->
+      <div class="map-panel" id="mapPanel">
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <i class="fas fa-map-location-dot"></i>
+          <p>Interactive map view — Google Maps API integration required</p>
+          <div class="map-pin" style="top:30%;left:20%">₦285M</div>
+          <div class="map-pin" style="top:50%;left:55%">₦4.5M/mo</div>
+          <div class="map-pin" style="top:65%;left:30%">₦680M</div>
+          <div class="map-pin" style="top:40%;left:70%">₦180K/n</div>
+          <div class="map-pin" style="top:75%;left:65%">₦2.8M/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <button class="page-btn nav-pg"><i class="fas fa-chevron-left"></i></button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span class="page-ellipsis">…</span>
+      <button class="page-btn">8</button>
+      <button class="page-btn nav-pg"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </main>
+</div>
+
+<script>
+
+    // ===== DATA =====
+const properties = [
+  {id:1,type:'buy',category:'villa',badge:'sale',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80',price:680000000,priceLabel:'₦680,000,000',per:'',name:'Waterfront Duplex Villa',loc:'Banana Island, Lagos',beds:5,baths:6,area:'850 sqm',photos:12,tags:['Pool','24hr Power','Waterfront']},
+  {id:2,type:'rent',category:'penthouse',badge:'rent',img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80',price:4500000,priceLabel:'₦4,500,000',per:'/month',name:'Modern 3-Bed Penthouse',loc:'Victoria Island, Lagos',beds:3,baths:3,area:'320 sqm',photos:8,tags:['Gym','Parking','Fibre WiFi']},
+  {id:3,type:'buy',category:'villa',badge:'new',img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80',price:285000000,priceLabel:'₦285,000,000',per:'',name:'Contemporary Detached Home',loc:'Ikoyi, Lagos',beds:4,baths:5,area:'600 sqm',photos:10,tags:['Pool','Security','Garden']},
+  {id:4,type:'shortlet',category:'apartment',badge:'shortlet',img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80',price:180000,priceLabel:'₦180,000',per:'/night',name:'Luxury Pool-Side Apartment',loc:'Lekki Phase 1, Lagos',beds:2,baths:2,area:'180 sqm',photos:7,tags:['Pool','Furnished','Security']},
+  {id:5,type:'buy',category:'villa',badge:'sale',img:'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80',price:450000000,priceLabel:'₦450,000,000',per:'',name:'Palatial Corner Mansion',loc:'Old Ikoyi, Lagos',beds:6,baths:7,area:'1,200 sqm',photos:15,tags:['Pool','Gym','Garden','Security']},
+  {id:6,type:'rent',category:'apartment',badge:'rent',img:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80',price:2800000,priceLabel:'₦2,800,000',per:'/month',name:'Executive 2-Bed Serviced Apt',loc:'Oniru Estate, Lagos',beds:2,baths:2,area:'150 sqm',photos:6,tags:['Parking','Security','24hr Power']},
+  {id:7,type:'buy',category:'terraced',badge:'sale',img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80',price:165000000,priceLabel:'₦165,000,000',per:'',name:'Smart Terraced House',loc:'Lekki Phase 2, Lagos',beds:3,baths:4,area:'380 sqm',photos:9,tags:['Parking','24hr Power','Garden']},
+  {id:8,type:'shortlet',category:'apartment',badge:'shortlet',img:'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800&q=80',price:120000,priceLabel:'₦120,000',per:'/night',name:'Cozy Studio on the Island',loc:'Victoria Island, Lagos',beds:1,baths:1,area:'75 sqm',photos:5,tags:['WiFi','Security','Parking']},
+  {id:9,type:'rent',category:'duplex',badge:'rent',img:'https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800&q=80',price:3500000,priceLabel:'₦3,500,000',per:'/month',name:'Elegant 4-Bed Duplex',loc:'Ikoyi, Lagos',beds:4,baths:4,area:'450 sqm',photos:11,tags:['Pool','Garden','24hr Power']},
+];
+
+let currentView = 'grid';
+let favs = new Set();
+
+function cardHTML(p) {
+  const isList = currentView === 'list';
+  const tags = p.tags.slice(0,3).map(t=>`<span style="font-size:11px;color:var(--muted);background:var(--bg3);padding:3px 8px;border-radius:50px;white-space:nowrap">${t}</span>`).join('');
+  const listExtra = isList ? `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${tags}</div>
+  ` : '';
+  const cta = `
+    <div class="prop-cta">
+      <button class="cta-view" onclick="window.location.href='property-detail.html'">View Details</button>
+      <button class="cta-contact" title="Contact agent"><i class="fab fa-whatsapp"></i></button>
+    </div>`;
+  return `
+  <div class="prop-card" style="animation-delay:${p.id * 0.06}s">
+    <div class="prop-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="prop-badge ${p.badge}">${p.badge === 'sale' ? 'For Sale' : p.badge === 'rent' ? 'For Rent' : p.badge === 'shortlet' ? 'Short-let' : 'New'}</div>
+      <button class="prop-fav${favs.has(p.id)?' on':''}" onclick="toggleFav(this,${p.id})"><i class="fas fa-heart"></i></button>
+      <div class="prop-img-count"><i class="fas fa-camera"></i>${p.photos}</div>
+    </div>
+    <div class="prop-body">
+      <div>
+        <div class="prop-top">
+          <div class="prop-price">${p.priceLabel}<span>${p.per}</span></div>
+          <span class="prop-tag">${p.area}</span>
+        </div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc"><i class="fas fa-location-dot"></i>${p.loc}</div>
+        ${listExtra}
+        <div class="prop-divider"></div>
+        <div class="prop-features">
+          <div class="prop-feat"><i class="fas fa-bed"></i>${p.beds} Beds</div>
+          <div class="prop-feat"><i class="fas fa-shower"></i>${p.baths} Baths</div>
+          <div class="prop-feat"><i class="fas fa-ruler-combined"></i>${p.area}</div>
+        </div>
+      </div>
+      ${cta}
+    </div>
+  </div>`;
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('listingsGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><i class="fas fa-house-crack"></i><h3>No properties found</h3><p>Try adjusting your filters for more results.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => cardHTML(p)).join('');
+  document.getElementById('resultCount').textContent = list.length;
+}
+
+function toggleFav(btn, id) {
+  if (favs.has(id)) { favs.delete(id); btn.classList.remove('on'); }
+  else { favs.add(id); btn.classList.add('on'); }
+}
+
+function setView(v) {
+  currentView = v;
+  const grid = document.getElementById('listingsGrid');
+  document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+  grid.classList.toggle('list-view', v === 'list');
+  applyFilters();
+}
+
+let mapOpen = false;
+function toggleMap() {
+  mapOpen = !mapOpen;
+  document.getElementById('mapPanel').classList.toggle('open', mapOpen);
+  document.getElementById('mapToggle').classList.toggle('active', mapOpen);
+}
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const type = document.querySelector('.stype-tab.active').dataset.type;
+  let list = properties;
+  if (type !== 'all') list = list.filter(p => p.type === type);
+  if (search) list = list.filter(p => p.name.toLowerCase().includes(search) || p.loc.toLowerCase().includes(search));
+  const sort = document.getElementById('sortSelect').value;
+  if (sort === 'price-asc') list.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  renderGrid(list);
+}
+
+function resetFilters() {
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.stype-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.stype-tab').classList.add('active');
+  document.querySelectorAll('.amenity-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bed-btn')[0].classList.add('active');
+  document.getElementById('activePills').innerHTML = '';
+  applyFilters();
+}
+
+function removePill(btn) {
+  btn.closest('.filter-pill').remove();
+}
+
+// Search type tabs
+document.querySelectorAll('.stype-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.stype-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    applyFilters();
+  });
+});
+
+// Bed buttons
+document.querySelectorAll('.bed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Amenity buttons
+document.querySelectorAll('.amenity-btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.toggle('active'));
+});
+
+// Pagination
+document.querySelectorAll('.page-btn:not(.nav-pg)').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.page-btn:not(.nav-pg)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Mobile sidebar
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebarOverlay');
+document.getElementById('mobileFilterBtn').addEventListener('click', () => {
+  sidebar.classList.add('open'); overlay.classList.add('open');
+});
+overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open'); overlay.classList.remove('open');
+});
+
+// Live search
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+// Init
+renderGrid(properties);
+
+</script>
+</body>
+</html>
