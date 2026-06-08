@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — Luxora Realty</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #08090f;
+        --bg2: #0e1018;
+        --bg3: #141823;
+        --card: #1a1f2e;
+        --gold: #c9a870;
+        --gold-lt: #e8c98a;
+        --gold-dk: #a6844e;
+        --white: #f4f0ea;
+        --off: #c8c2b6;
+        --muted: #6b7280;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(201, 168, 112, 0.25);
+        --green: #3cb97a;
+        --red: #e05555;
+        --radius: 12px;
+        --radius-lg: 20px;
+        --t: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--white);
+        font-family: "Outfit", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        outline: none;
+        font-family: "Outfit", sans-serif;
+      }
+      input {
+        font-family: "Outfit", sans-serif;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* LEFT PANEL — visual */
+      .left-panel {
+        flex: 1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 48px;
+        overflow: hidden;
+      }
+      .left-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .left-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(8, 9, 15, 0.85) 0%,
+          rgba(8, 9, 15, 0.6) 60%,
+          rgba(8, 9, 15, 0.9) 100%
+        );
+      }
+      .left-content {
+        position: relative;
+        z-index: 2;
+      }
+      .left-logo {
+        position: absolute;
+        top: 40px;
+        left: 48px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: #0a0b10;
+        font-weight: 700;
+      }
+      .left-tag {
+        font-size: 12px;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .left-tag::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .left-title {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 300;
+        margin-bottom: 16px;
+        line-height: 1.1;
+      }
+      .left-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .left-sub {
+        font-size: 15px;
+        color: var(--off);
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 380px;
+        margin-bottom: 36px;
+      }
+      .stats-bar {
+        display: flex;
+        gap: 32px;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 26px;
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+      }
+      .stat-num span {
+        color: var(--gold);
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .left-dots {
+        position: absolute;
+        top: 48px;
+        right: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dot-row {
+        display: flex;
+        gap: 6px;
+      }
+      .dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(201, 168, 112, 0.2);
+      }
+
+      /* RIGHT PANEL — form */
+      .right-panel {
+        width: 460px;
+        flex-shrink: 0;
+        background: var(--bg2);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 44px;
+        overflow-y: auto;
+      }
+      .form-logo {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 32px;
+      }
+      .form-header {
+        margin-bottom: 36px;
+      }
+      .form-header h2 {
+        font-size: 34px;
+        font-weight: 400;
+        margin-bottom: 8px;
+      }
+      .form-header h2 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .form-header p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .admin-hint {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(201, 168, 112, 0.08);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 28px;
+      }
+      .admin-hint i {
+        color: var(--gold);
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .admin-hint p {
+        font-size: 12px;
+        color: var(--off);
+        line-height: 1.5;
+      }
+      .admin-hint strong {
+        color: var(--gold);
+      }
+      .form-field {
+        margin-bottom: 18px;
+      }
+      .form-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 8px;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap i.icon-left {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        font-size: 14px;
+        pointer-events: none;
+      }
+      .input-wrap input {
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 13px 14px 13px 42px;
+        color: var(--white);
+        font-size: 15px;
+        outline: none;
+        transition:
+          border-color var(--t),
+          box-shadow var(--t);
+      }
+      .input-wrap input:focus {
+        border-color: var(--border2);
+        box-shadow: 0 0 0 3px rgba(201, 168, 112, 0.08);
+      }
+      .input-wrap input::placeholder {
+        color: var(--muted);
+      }
+      .input-wrap input.error {
+        border-color: rgba(224, 85, 85, 0.5);
+      }
+      .toggle-pw {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        color: var(--muted);
+        font-size: 14px;
+        transition: color var(--t);
+      }
+      .toggle-pw:hover {
+        color: var(--gold);
+      }
+      .form-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .checkbox-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .checkbox-wrap input[type="checkbox"] {
+        display: none;
+      }
+      .cb-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid var(--border2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--t);
+        flex-shrink: 0;
+        background: transparent;
+      }
+      .checkbox-wrap input:checked ~ .cb-box {
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+      .checkbox-wrap input:checked ~ .cb-box::after {
+        content: "✓";
+        font-size: 11px;
+        color: #0a0b10;
+        font-weight: 700;
+      }
+      .cb-label {
+        font-size: 13px;
+        color: var(--off);
+      }
+      .forgot-link {
+        font-size: 13px;
+        color: var(--gold-dk);
+        transition: color var(--t);
+      }
+      .forgot-link:hover {
+        color: var(--gold);
+      }
+      .error-msg {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: rgba(224, 85, 85, 0.1);
+        border: 1px solid rgba(224, 85, 85, 0.3);
+        border-radius: var(--radius);
+        padding: 11px 14px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: var(--red);
+      }
+      .error-msg.show {
+        display: flex;
+      }
+      .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+        color: #0a0b10;
+        padding: 14px;
+        border-radius: var(--radius);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        transition: all var(--t);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 4px 20px rgba(201, 168, 112, 0.25);
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(201, 168, 112, 0.4);
+      }
+      .btn-login:active {
+        transform: translateY(0);
+      }
+      .btn-login.loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .btn-login .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(0, 0, 0, 0.3);
+        border-top-color: #0a0b10;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      .btn-login.loading .spinner {
+        display: block;
+      }
+      .btn-login.loading .btn-text {
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .form-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 24px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .form-divider::before,
+      .form-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .btn-back {
+        width: 100%;
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--off);
+        padding: 13px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 500;
+        transition: all var(--t);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-back:hover {
+        border-color: var(--border2);
+        color: var(--white);
+      }
+      .form-footer {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .form-footer p {
+        font-size: 12px;
+        color: var(--muted);
+        flex: 1;
+      }
+      .security-badges {
+        display: flex;
+        gap: 8px;
+      }
+      .sec-badge {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        color: var(--muted);
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        padding: 4px 10px;
+      }
+      .sec-badge i {
+        color: var(--green);
+        font-size: 10px;
+      }
+
+      /* Success screen */
+      .success-screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100%;
+      }
+      .success-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(60, 185, 122, 0.15);
+        border: 1px solid rgba(60, 185, 122, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: var(--green);
+        margin-bottom: 24px;
+        animation: popIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .success-screen h2 {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .success-screen p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+      .success-bar {
+        width: 100%;
+        height: 3px;
+        background: var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .success-bar-fill {
+        height: 100%;
+        background: linear-gradient(to right, var(--gold-dk), var(--gold));
+        border-radius: 2px;
+        animation: fillBar 2.5s linear forwards;
+      }
+      @keyframes fillBar {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      .success-bar-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .left-panel {
+          display: none;
+        }
+        .right-panel {
+          width: 100%;
+          border-left: none;
+          padding: 36px 28px;
+        }
+        .form-logo {
+          display: flex;
+        }
+      }
+      @media (max-width: 480px) {
+        .right-panel {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="left-bg"></div>
+      <div class="left-overlay"></div>
+      <div class="left-logo">
+        <div class="logo-icon">L</div>
+        Luxora
+      </div>
+      <div class="left-dots">
+        <div class="dot-row">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="dot-row">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="dot-row">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <div class="left-content">
+        <div class="left-tag">Admin Portal</div>
+        <h1 class="left-title">
+          Manage your<br /><em>entire portfolio</em><br />from one place
+        </h1>
+        <p class="left-sub">
+          Add listings, track leads, monitor agent performance and view
+          real-time analytics — all from your Luxora admin dashboard.
+        </p>
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-num">47<span>+</span></div>
+            <div class="stat-label">Live listings</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">12</div>
+            <div class="stat-label">New leads today</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">₦2.4<span>B</span></div>
+            <div class="stat-label">Portfolio value</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — LOGIN FORM -->
+    <div class="right-panel" id="rightPanel">
+      <!-- Mobile only logo -->
+      <div class="form-logo">
+        <div class="logo-icon">L</div>
+        Luxora Admin
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="form-header">
+          <h2>Welcome <em>back</em></h2>
+          <p>
+            Sign in to your admin account to manage your real estate portfolio.
+          </p>
+        </div>
+
+        <!-- Demo hint -->
+        <div class="admin-hint">
+          <i class="fas fa-circle-info"></i>
+          <p>
+            Demo credentials — Email:
+            <strong>admin@luxora.ng</strong> &nbsp;|&nbsp; Password:
+            <strong>admin123</strong>
+          </p>
+        </div>
+
+        <!-- Error message -->
+        <div class="error-msg" id="errorMsg">
+          <i class="fas fa-circle-xmark"></i>
+          <span>Incorrect email or password. Please try again.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label>Email address</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope icon-left"></i>
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="admin@luxora.ng"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock icon-left"></i>
+            <input
+              type="password"
+              id="passInput"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              class="toggle-pw"
+              type="button"
+              onclick="togglePw()"
+              id="togglePwBtn"
+            >
+              <i class="fas fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember + Forgot -->
+        <div class="form-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="rememberMe" checked />
+            <div class="cb-box"></div>
+            <span class="cb-label">Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Login button -->
+        <button class="btn-login" id="loginBtn" onclick="attemptLogin()">
+          <div class="spinner"></div>
+          <span class="btn-text"
+            ><i class="fas fa-right-to-bracket"></i> &nbsp;Sign in to
+            Dashboard</span
+          >
+        </button>
+
+        <div class="form-divider">or</div>
+
+        <a href="luxora-realty.html">
+          <button class="btn-back" type="button">
+            <i class="fas fa-arrow-left"></i> Back to Luxora website
+          </button>
+        </a>
+
+        <!-- Footer -->
+        <div class="form-footer">
+          <p>Access is restricted to authorised Luxora staff only.</p>
+          <div class="security-badges">
+            <div class="sec-badge">
+              <i class="fas fa-shield-halved"></i> SSL
+            </div>
+            <div class="sec-badge"><i class="fas fa-lock"></i> Encrypted</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS SCREEN (shown after login) -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h2>Login successful!</h2>
+        <p>Welcome back, Adaeze. Redirecting you to the dashboard…</p>
+        <div class="success-bar"><div class="success-bar-fill"></div></div>
+        <div class="success-bar-label">Loading dashboard…</div>
+      </div>
+    </div>
+
+    <script>
+      // ===== TOGGLE PASSWORD VISIBILITY =====
+      function togglePw() {
+        const input = document.getElementById("passInput");
+        const icon = document.getElementById("eyeIcon");
+        if (input.type === "password") {
+          input.type = "text";
+          icon.className = "fas fa-eye-slash";
+        } else {
+          input.type = "password";
+          icon.className = "fas fa-eye";
+        }
+      }
+
+      // ===== LOGIN LOGIC =====
+      const VALID_EMAIL = "admin@luxora.ng";
+      const VALID_PASSWORD = "admin123";
+
+      function attemptLogin() {
+        const email = document.getElementById("emailInput").value.trim();
+        const pass = document.getElementById("passInput").value;
+        const btn = document.getElementById("loginBtn");
+        const err = document.getElementById("errorMsg");
+
+        // Clear previous errors
+        err.classList.remove("show");
+        document.getElementById("emailInput").classList.remove("error");
+        document.getElementById("passInput").classList.remove("error");
+
+        // Basic validation
+        if (!email || !pass) {
+          err.querySelector("span").textContent = "Please fill in both fields.";
+          err.classList.add("show");
+          return;
+        }
+
+        // Show loading spinner
+        btn.classList.add("loading");
+
+        // Simulate API call (1.5s delay)
+        setTimeout(() => {
+          btn.classList.remove("loading");
+
+          if (email === VALID_EMAIL && pass === VALID_PASSWORD) {
+            // SUCCESS
+            showSuccess();
+          } else {
+            // FAIL
+            err.querySelector("span").textContent =
+              "Incorrect email or password. Try: admin@luxora.ng / admin123";
+            err.classList.add("show");
+            document.getElementById("emailInput").classList.add("error");
+            document.getElementById("passInput").classList.add("error");
+            // Shake animation
+            document.getElementById("loginForm").style.animation =
+              "shake 0.4s ease";
+            setTimeout(
+              () => (document.getElementById("loginForm").style.animation = ""),
+              400,
+            );
+          }
+        }, 1500);
+      }
+
+      function showSuccess() {
+        document.getElementById("loginForm").style.display = "none";
+        const s = document.getElementById("successScreen");
+        s.style.display = "flex";
+        // Redirect to admin dashboard after 2.5s
+        setTimeout(() => {
+          window.location.href = "admin.html";
+        }, 2600);
+      }
+
+      // Allow Enter key to submit
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") attemptLogin();
+      });
+
+      // Pre-fill from URL params (for demo)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("demo") === "true") {
+        document.getElementById("emailInput").value = VALID_EMAIL;
+        document.getElementById("passInput").value = VALID_PASSWORD;
+      }
+    </script>
+
+    <style>
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-8px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(6px);
+        }
+      }
+    </style>
+  </body>
+</html>
