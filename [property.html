@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waterfront Duplex Villa, Banana Island — Luxora Realty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#08090F;--bg2:#0E1018;--bg3:#141823;--card:#1A1F2E;--card2:#1F2538;
+  --gold:#C9A870;--gold-lt:#E8C98A;--gold-dk:#A6844E;
+  --white:#F4F0EA;--off:#C8C2B6;--muted:#6B7280;
+  --border:rgba(255,255,255,0.07);--border2:rgba(201,168,112,0.25);
+  --green:#3CB97A;--red:#E05555;--blue:#4B8EF0;
+  --radius:12px;--radius-lg:18px;--radius-xl:24px;
+  --t:0.28s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:'Outfit',sans-serif}
+input,select,textarea{font-family:'Outfit',sans-serif}
+
+/* === NAV === */
+.nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 5%;background:rgba(8,9,15,0.97);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border)
+}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:15px;color:#0A0B10;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;color:var(--off);transition:color var(--t)}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;padding:9px 22px;border-radius:50px;font-size:13px;font-weight:600;transition:all var(--t);box-shadow:0 4px 16px rgba(201,168,112,0.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,112,0.4)}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--gold);padding:8px 20px;border-radius:50px;font-size:13px;transition:all var(--t)}
+.btn-ghost:hover{background:rgba(201,168,112,0.08)}
+
+/* === BREADCRUMB === */
+.breadcrumb{padding:20px 5%;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.breadcrumb a:hover{color:var(--gold)}
+.breadcrumb i{font-size:10px}
+.breadcrumb span{color:var(--off)}
+
+/* === GALLERY === */
+.gallery-wrap{padding:0 5% 40px;position:relative}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,220px);
+  gap:10px;border-radius:var(--radius-xl);overflow:hidden
+}
+.gallery-item{position:relative;overflow:hidden;cursor:pointer}
+.gallery-item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-overlay{
+  position:absolute;inset:0;background:rgba(8,9,15,0);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--t)
+}
+.gallery-item:hover .gallery-overlay{background:rgba(8,9,15,0.3)}
+.gallery-overlay i{font-size:28px;color:white;opacity:0;transition:opacity var(--t)}
+.gallery-item:hover .gallery-overlay i{opacity:1}
+.gallery-count-btn{
+  position:absolute;bottom:20px;right:5%;
+  background:rgba(14,16,24,0.92);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:50px;
+  padding:10px 20px;font-size:13px;color:var(--off);
+  display:flex;align-items:center;gap:8px;
+  transition:all var(--t)
+}
+.gallery-count-btn:hover{border-color:var(--border2);color:var(--gold)}
+.gallery-actions{
+  position:absolute;top:20px;right:5%;
+  display:flex;gap:10px
+}
+.action-btn{
+  background:rgba(14,16,24,0.85);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:50px;
+  padding:9px 18px;font-size:13px;color:var(--off);
+  display:flex;align-items:center;gap:7px;transition:all var(--t)
+}
+.action-btn:hover{border-color:var(--border2);color:var(--gold)}
+.action-btn.fav-btn.on{color:var(--red);border-color:rgba(224,85,85,0.35)}
+
+/* === LIGHTBOX === */
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(4,5,10,0.97);backdrop-filter:blur(12px);
+  flex-direction:column;align-items:center;justify-content:center
+}
+.lightbox.open{display:flex}
+.lightbox-inner{position:relative;width:90vw;max-width:1100px;max-height:82vh}
+.lightbox-inner img{width:100%;height:82vh;object-fit:contain;border-radius:var(--radius-lg)}
+.lb-close{
+  position:absolute;top:-48px;right:0;
+  background:none;color:var(--off);font-size:22px;transition:color var(--t)
+}
+.lb-close:hover{color:var(--gold)}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(14,16,24,0.8);border:1px solid var(--border);
+  color:var(--off);font-size:18px;display:flex;align-items:center;justify-content:center;
+  transition:all var(--t)
+}
+.lb-nav:hover{border-color:var(--border2);color:var(--gold)}
+.lb-prev{left:-60px}.lb-next{right:-60px}
+.lb-counter{color:var(--muted);font-size:13px;margin-top:16px}
+
+/* === CONTENT GRID === */
+.content-wrap{display:grid;grid-template-columns:1fr 380px;gap:40px;padding:0 5% 80px;align-items:start}
+
+/* === LEFT: DETAIL === */
+.detail-left{}
+.prop-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px}
+.prop-badges{display:flex;gap:8px;margin-bottom:10px}
+.badge{padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.badge-sale{background:var(--gold);color:#0A0B10}
+.badge-featured{background:rgba(201,168,112,0.15);border:1px solid var(--border2);color:var(--gold)}
+.badge-new{background:var(--green);color:#fff}
+.prop-h1{font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:12px}
+.prop-location{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--off)}
+.prop-location i{color:var(--gold)}
+.prop-location a{color:var(--gold);font-size:13px;margin-left:6px}
+.prop-price-block{text-align:right}
+.prop-price-main{font-size:clamp(26px,3vw,36px);font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--white)}
+.prop-price-per{font-size:13px;color:var(--muted);margin-top:2px}
+.prop-price-est{font-size:12px;color:var(--green);margin-top:4px}
+
+/* Stats strip */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  margin-bottom:36px;overflow:hidden
+}
+.stat-item{
+  padding:20px 16px;text-align:center;
+  border-right:1px solid var(--border)
+}
+.stat-item:last-child{border-right:none}
+.stat-icon{font-size:18px;color:var(--gold);margin-bottom:8px}
+.stat-val{font-size:18px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:3px}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* Section block */
+.detail-section{margin-bottom:40px}
+.detail-section h2{font-size:24px;font-weight:400;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.desc-text{font-size:15px;color:var(--off);line-height:1.85;font-weight:300}
+.desc-text p+p{margin-top:14px}
+.read-more{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:13px;margin-top:12px;transition:gap var(--t)}
+.read-more:hover{gap:10px}
+
+/* Features grid */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;font-size:13px;color:var(--off)
+}
+.feature-item i{color:var(--gold);font-size:15px;width:18px;text-align:center}
+
+/* Floor plan */
+.floor-plan-wrap{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;aspect-ratio:16/9;position:relative;cursor:pointer
+}
+.floor-plan-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(0.85)}
+.fp-overlay{
+  position:absolute;inset:0;background:rgba(8,9,15,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;color:var(--gold)
+}
+
+/* Map section */
+.map-embed{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  height:360px;position:relative;overflow:hidden
+}
+.map-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,112,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,112,0.05) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.map-gradient{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(8,9,15,0.6) 100%)
+}
+.map-center-pin{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0
+}
+.pin-circle{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#0A0B10;
+  box-shadow:0 0 0 10px rgba(201,168,112,0.15),0 0 0 20px rgba(201,168,112,0.07);
+  animation:pulse 2.5s infinite
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(201,168,112,0.15),0 0 0 20px rgba(201,168,112,0.07)}50%{box-shadow:0 0 0 14px rgba(201,168,112,0.12),0 0 0 28px rgba(201,168,112,0.05)}}
+.pin-tail{width:3px;height:20px;background:linear-gradient(var(--gold),transparent)}
+.map-info-bubble{
+  position:absolute;top:calc(50% - 80px);left:calc(50% + 40px);
+  background:rgba(14,16,24,0.92);backdrop-filter:blur(12px);
+  border:1px solid var(--border2);border-radius:var(--radius);
+  padding:12px 16px;font-size:13px
+}
+.map-info-bubble strong{display:block;color:var(--gold);margin-bottom:3px;font-size:14px}
+.map-info-bubble span{color:var(--off)}
+.map-nearby{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  display:flex;gap:8px;flex-wrap:wrap
+}
+.nearby-tag{
+  background:rgba(14,16,24,0.85);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:50px;
+  padding:6px 14px;font-size:12px;color:var(--off);
+  display:flex;align-items:center;gap:6px
+}
+.nearby-tag i{color:var(--gold);font-size:11px}
+.map-open-btn{
+  position:absolute;top:16px;right:16px;
+  background:rgba(14,16,24,0.85);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:50px;
+  padding:8px 16px;font-size:12px;color:var(--off);
+  transition:all var(--t)
+}
+.map-open-btn:hover{border-color:var(--border2);color:var(--gold)}
+
+/* Similar properties */
+.similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sim-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;transition:all var(--t);cursor:pointer
+}
+.sim-card:hover{border-color:rgba(201,168,112,0.2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.35)}
+.sim-card img{width:100%;height:160px;object-fit:cover;transition:transform 0.5s ease}
+.sim-card:hover img{transform:scale(1.05)}
+.sim-body{padding:14px}
+.sim-price{font-size:17px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:4px}
+.sim-name{font-size:13px;color:var(--off);margin-bottom:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sim-loc{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.sim-loc i{color:var(--gold);font-size:10px}
+.sim-feats{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.sim-feat{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.sim-feat i{color:var(--gold-dk);font-size:11px}
+
+/* === RIGHT: STICKY SIDEBAR === */
+.detail-right{position:sticky;top:80px}
+.inquiry-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);
+  padding:28px;margin-bottom:20px
+}
+.inquiry-card h3{font-size:22px;font-weight:400;margin-bottom:6px}
+.inquiry-card .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.form-field{margin-bottom:16px}
+.form-field label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.form-control{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;color:var(--white);
+  font-size:14px;outline:none;transition:border-color var(--t)
+}
+.form-control:focus{border-color:var(--border2)}
+.form-control::placeholder{color:var(--muted)}
+textarea.form-control{resize:vertical;min-height:90px}
+.inquiry-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.btn-wa{
+  background:#25D366;color:#fff;padding:14px;border-radius:var(--radius);
+  font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all var(--t)
+}
+.btn-wa:hover{background:#1EB958;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,0.3)}
+.btn-submit{
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#0A0B10;
+  padding:14px;border-radius:var(--radius);font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all var(--t)
+}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,112,0.35)}
+.btn-call{
+  background:none;border:1px solid var(--border);color:var(--off);
+  padding:12px;border-radius:var(--radius);font-size:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all var(--t)
+}
+.btn-call:hover{border-color:var(--border2);color:var(--gold)}
+.form-note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+
+/* Agent card */
+.agent-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);
+  padding:24px;margin-bottom:20px
+}
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.agent-avatar{position:relative;flex-shrink:0}
+.agent-avatar img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--border2)}
+.agent-online{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid var(--card)}
+.agent-info h4{font-size:18px;font-weight:400;margin-bottom:2px}
+.agent-info p{font-size:13px;color:var(--gold)}
+.agent-stats-row{display:flex;gap:0;border-top:1px solid var(--border);margin-bottom:16px}
+.ag-stat{flex:1;text-align:center;padding:14px 8px;border-right:1px solid var(--border)}
+.ag-stat:last-child{border-right:none}
+.ag-stat-n{font-size:18px;font-family:'Cormorant Garamond',serif;font-weight:600}
+.ag-stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.agent-btns{display:flex;gap:8px}
+.agent-btn{flex:1;padding:10px;border-radius:var(--radius);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--t)}
+.agent-btn.outline{background:none;border:1px solid var(--border);color:var(--off)}
+.agent-btn.outline:hover{border-color:var(--border2);color:var(--gold)}
+.agent-btn.solid{background:rgba(201,168,112,0.12);border:1px solid var(--border2);color:var(--gold)}
+.agent-btn.solid:hover{background:rgba(201,168,112,0.2)}
+
+/* Calc card */
+.calc-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);
+  padding:24px
+}
+.calc-card h3{font-size:20px;font-weight:400;margin-bottom:20px}
+.calc-field{margin-bottom:14px}
+.calc-field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+.calc-field input,.calc-field select{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);
+  padding:11px 13px;color:var(--white);font-size:14px;outline:none;transition:border-color var(--t)
+}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--border2)}
+.calc-field select option{background:var(--bg3)}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-result-box{
+  background:linear-gradient(135deg,rgba(201,168,112,0.12),rgba(201,168,112,0.06));
+  border:1px solid var(--border2);border-radius:var(--radius);
+  padding:16px;margin-top:18px;text-align:center
+}
+.crb-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.crb-value{font-size:26px;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold)}
+.crb-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--card2);border:1px solid var(--border2);border-radius:50px;
+  padding:12px 24px;font-size:14px;color:var(--white);z-index:500;
+  display:flex;align-items:center;gap:10px;
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);white-space:nowrap
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast i{color:var(--green)}
+
+/* Tabs */
+.tab-bar{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px}
+.tab-item{
+  padding:12px 20px;font-size:14px;font-weight:500;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all var(--t);cursor:pointer
+}
+.tab-item.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-item:hover:not(.active){color:var(--off)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* Responsive */
+@media(max-width:1100px){.content-wrap{grid-template-columns:1fr 340px}}
+@media(max-width:900px){
+  .content-wrap{grid-template-columns:1fr}
+  .detail-right{position:static}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,180px)}
+  .gallery-item:nth-child(n+4){display:none}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .similar-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .stats-strip{grid-template-columns:repeat(3,1fr)}
+  .stat-item:nth-child(n+4){border-top:1px solid var(--border)}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:300px}
+  .gallery-item:not(:first-child){display:none}
+  .features-grid{grid-template-columns:1fr}
+  .similar-grid{grid-template-columns:1fr}
+  .lb-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="luxora-realty.html" class="nav-logo">
+    <div class="nav-logo-icon">L</div>
+    Luxora
+  </a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="#">Locations</a></li>
+    <li><a href="#">Agents</a></li>
+    <li><a href="#">Calculator</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">List property</button>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="luxora-realty.html">Home</a>
+  <i class="fas fa-chevron-right"></i>
+  <a href="listings.html">Properties</a>
+  <i class="fas fa-chevron-right"></i>
+  <a href="#">Banana Island</a>
+  <i class="fas fa-chevron-right"></i>
+  <span>Waterfront Duplex Villa</span>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-wrap">
+  <div class="gallery-actions">
+    <button class="action-btn fav-btn" id="favBtn" onclick="toggleFav()">
+      <i class="fas fa-heart"></i> Save
+    </button>
+    <button class="action-btn" onclick="share()">
+      <i class="fas fa-share-nodes"></i> Share
+    </button>
+    <button class="action-btn">
+      <i class="fas fa-print"></i> Print
+    </button>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(0)">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85" alt="Exterior front view" loading="eager">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(1)">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb3?w=800&q=80" alt="Living room" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(2)">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Kitchen" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(3)">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Master bedroom" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(4)">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Pool" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+
+  <button class="gallery-count-btn" onclick="openLightbox(0)">
+    <i class="fas fa-camera"></i> Show all 12 photos
+  </button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lb-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <button class="lb-nav lb-prev" onclick="lbNav(-1)"><i class="fas fa-chevron-left"></i></button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" onclick="lbNav(1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="lb-counter" id="lbCounter">1 / 12</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- LEFT -->
+  <div class="detail-left">
+    <div class="prop-header">
+      <div>
+        <div class="prop-badges">
+          <span class="badge badge-sale">For Sale</span>
+          <span class="badge badge-featured">Featured</span>
+        </div>
+        <h1 class="prop-h1">Waterfront Duplex<br><em style="color:var(--gold)">Villa</em>, Banana Island</h1>
+        <div class="prop-location">
+          <i class="fas fa-location-dot"></i>
+          16 Bourdillon Court, Banana Island, Ikoyi, Lagos
+          <a href="#map-section"><i class="fas fa-map"></i> View on map</a>
+        </div>
+      </div>
+      <div class="prop-price-block">
+        <div class="prop-price-main">₦680,000,000</div>
+        <div class="prop-price-per">Negotiable</div>
+        <div class="prop-price-est"><i class="fas fa-calculator"></i> ~₦5.2M/month (mortgage est.)</div>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-bed"></i></div>
+        <div class="stat-val">5</div>
+        <div class="stat-label">Bedrooms</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-shower"></i></div>
+        <div class="stat-val">6</div>
+        <div class="stat-label">Bathrooms</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-car"></i></div>
+        <div class="stat-val">4</div>
+        <div class="stat-label">Car Bays</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-ruler-combined"></i></div>
+        <div class="stat-val">850</div>
+        <div class="stat-label">sqm Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-vector-square"></i></div>
+        <div class="stat-val">1,200</div>
+        <div class="stat-label">sqm Land</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <div class="tab-item active" onclick="switchTab('overview')">Overview</div>
+      <div class="tab-item" onclick="switchTab('features')">Features</div>
+      <div class="tab-item" onclick="switchTab('floorplan')">Floor Plan</div>
+      <div class="tab-item" onclick="switchTab('location')">Location</div>
+    </div>
+
+    <!-- Overview -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="detail-section">
+        <h2>About this property</h2>
+        <div class="desc-text">
+          <p>This extraordinary waterfront duplex villa stands as one of Banana Island's most coveted addresses. Completed in 2022 with a full architectural refresh in 2024, the property offers an unparalleled blend of Nigerian contemporary design and international luxury finishes.</p>
+          <p>The home spans 850 sqm of built living space across three levels, set on a 1,200 sqm waterfront plot with direct access to the serene Banana Island canal. Floor-to-ceiling glazing throughout the principal rooms frames breathtaking water views, flooding the interiors with natural light from sunrise to sunset.</p>
+          <p id="descMore" style="display:none">The ground floor opens into a dramatic double-height entrance atrium before flowing into an open-plan living, dining and kitchen space designed for effortless entertaining. The chef's kitchen is fitted with Italian Gaggenau appliances, Calacatta marble surfaces and bespoke cabinetry. A junior en-suite bedroom completes the lower level. The upper floors house four generous en-suite bedrooms, each with custom walk-in wardrobes. The master suite commands the top floor in its entirety, featuring a private terrace, his-and-hers dressing rooms and a spa-grade bathroom with a freestanding copper bath and dual rainfall showers.</p>
+          <a class="read-more" href="javascript:void(0)" onclick="toggleDesc()">
+            <span id="readMoreLabel">Read more</span> <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h2>Key highlights</h2>
+        <div class="features-grid">
+          <div class="feature-item"><i class="fas fa-water"></i> Waterfront canal views</div>
+          <div class="feature-item"><i class="fas fa-swimming-pool"></i> Infinity edge pool</div>
+          <div class="feature-item"><i class="fas fa-bolt"></i> 80KVA backup generator</div>
+          <div class="feature-item"><i class="fas fa-shield-halved"></i> 24/7 armed security</div>
+          <div class="feature-item"><i class="fas fa-wifi"></i> 1Gbps fibre internet</div>
+          <div class="feature-item"><i class="fas fa-dumbbell"></i> Private gym & sauna</div>
+          <div class="feature-item"><i class="fas fa-solar-panel"></i> Rooftop solar panels</div>
+          <div class="feature-item"><i class="fas fa-elevator"></i> 3-stop smart elevator</div>
+          <div class="feature-item"><i class="fas fa-home"></i> Smart home automation</div>
+          <div class="feature-item"><i class="fas fa-utensils"></i> Gaggenau appliances</div>
+          <div class="feature-item"><i class="fas fa-car"></i> 4-car garage + carport</div>
+          <div class="feature-item"><i class="fas fa-martini-glass"></i> Entertainment lounge</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h2>Property details</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+          <div style="display:contents" id="detailRows"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features tab -->
+    <div class="tab-panel" id="tab-features">
+      <div class="detail-section">
+        <h2>All features & amenities</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div>
+            <h3 style="font-size:18px;margin-bottom:14px;color:var(--gold)">Interior</h3>
+            <div class="features-grid" style="grid-template-columns:1fr">
+              <div class="feature-item"><i class="fas fa-couch"></i> Open-plan living & dining</div>
+              <div class="feature-item"><i class="fas fa-utensils"></i> Chef's kitchen — Gaggenau</div>
+              <div class="feature-item"><i class="fas fa-bed"></i> 5 en-suite bedrooms</div>
+              <div class="feature-item"><i class="fas fa-bath"></i> Spa master bathroom</div>
+              <div class="feature-item"><i class="fas fa-shirt"></i> His & hers walk-in wardrobes</div>
+              <div class="feature-item"><i class="fas fa-fire"></i> Marble fireplaces</div>
+              <div class="feature-item"><i class="fas fa-elevator"></i> 3-stop elevator</div>
+              <div class="feature-item"><i class="fas fa-home"></i> Crestron smart home</div>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:18px;margin-bottom:14px;color:var(--gold)">Exterior & services</h3>
+            <div class="features-grid" style="grid-template-columns:1fr">
+              <div class="feature-item"><i class="fas fa-swimming-pool"></i> Infinity pool & jacuzzi</div>
+              <div class="feature-item"><i class="fas fa-tree"></i> Landscaped garden</div>
+              <div class="feature-item"><i class="fas fa-water"></i> Private canal frontage</div>
+              <div class="feature-item"><i class="fas fa-car-garage"></i> 4-car garage</div>
+              <div class="feature-item"><i class="fas fa-solar-panel"></i> 30kW solar + batteries</div>
+              <div class="feature-item"><i class="fas fa-bolt"></i> 80KVA generator</div>
+              <div class="feature-item"><i class="fas fa-shield-halved"></i> Armed security, CCTV</div>
+              <div class="feature-item"><i class="fas fa-dumbbell"></i> Gym & sauna room</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floor plan tab -->
+    <div class="tab-panel" id="tab-floorplan">
+      <div class="detail-section">
+        <h2>Floor plan</h2>
+        <div class="floor-plan-wrap" onclick="openLightbox(5)">
+          <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=1200&q=80" alt="Floor plan">
+          <div class="fp-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Ground Floor</div>
+            <div style="font-size:18px;font-family:'Cormorant Garamond',serif">320 sqm</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:4px">First Floor</div>
+            <div style="font-size:18px;font-family:'Cormorant Garamond',serif">280 sqm</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Top Floor</div>
+            <div style="font-size:18px;font-family:'Cormorant Garamond',serif">250 sqm</div>
+          </div>
+        </div>
+        <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;margin-top:16px"><i class="fas fa-download"></i> Download PDF floor plan</a>
+      </div>
+    </div>
+
+    <!-- Location tab -->
+    <div class="tab-panel" id="tab-location">
+      <div class="detail-section" id="map-section">
+        <h2>Location</h2>
+        <div class="map-embed">
+          <div class="map-bg"></div>
+          <div class="map-gradient"></div>
+          <div class="map-center-pin">
+            <div class="pin-circle"><i class="fas fa-house"></i></div>
+            <div class="pin-tail"></div>
+          </div>
+          <div class="map-info-bubble">
+            <strong>Banana Island</strong>
+            <span>Ikoyi, Lagos</span>
+          </div>
+          <div class="map-nearby">
+            <div class="nearby-tag"><i class="fas fa-plane"></i> MMIA — 25 min</div>
+            <div class="nearby-tag"><i class="fas fa-graduation-cap"></i> AIS School — 5 min</div>
+            <div class="nearby-tag"><i class="fas fa-hospital"></i> Eko Hospital — 12 min</div>
+            <div class="nearby-tag"><i class="fas fa-shopping-bag"></i> Palms Mall — 18 min</div>
+          </div>
+          <button class="map-open-btn"><i class="fas fa-up-right-from-square"></i> Open in Google Maps</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Similar -->
+    <div class="detail-section" style="margin-top:48px">
+      <h2>Similar properties</h2>
+      <div class="similar-grid">
+        <div class="sim-card" onclick="window.location.href='property-detail.html'">
+          <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80" alt="Palatial Mansion" loading="lazy">
+          <div class="sim-body">
+            <div class="sim-price">₦450,000,000</div>
+            <div class="sim-name">Palatial Corner Mansion</div>
+            <div class="sim-loc"><i class="fas fa-location-dot"></i> Old Ikoyi, Lagos</div>
+            <div class="sim-feats">
+              <div class="sim-feat"><i class="fas fa-bed"></i> 6</div>
+              <div class="sim-feat"><i class="fas fa-shower"></i> 7</div>
+              <div class="sim-feat"><i class="fas fa-ruler-combined"></i> 1,200 sqm</div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-card" onclick="window.location.href='property-detail.html'">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Contemporary Home" loading="lazy">
+          <div class="sim-body">
+            <div class="sim-price">₦285,000,000</div>
+            <div class="sim-name">Contemporary Detached Home</div>
+            <div class="sim-loc"><i class="fas fa-location-dot"></i> Ikoyi, Lagos</div>
+            <div class="sim-feats">
+              <div class="sim-feat"><i class="fas fa-bed"></i> 4</div>
+              <div class="sim-feat"><i class="fas fa-shower"></i> 5</div>
+              <div class="sim-feat"><i class="fas fa-ruler-combined"></i> 600 sqm</div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-card" onclick="window.location.href='property-detail.html'">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="Terraced House" loading="lazy">
+          <div class="sim-body">
+            <div class="sim-price">₦165,000,000</div>
+            <div class="sim-name">Smart Terraced House</div>
+            <div class="sim-loc"><i class="fas fa-location-dot"></i> Lekki Phase 2, Lagos</div>
+            <div class="sim-feats">
+              <div class="sim-feat"><i class="fas fa-bed"></i> 3</div>
+              <div class="sim-feat"><i class="fas fa-shower"></i> 4</div>
+              <div class="sim-feat"><i class="fas fa-ruler-combined"></i> 380 sqm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="detail-right">
+    <!-- Inquiry form -->
+    <div class="inquiry-card">
+      <h3>Book a Viewing</h3>
+      <p class="sub">Usually responds within 2 hours</p>
+      <div class="form-field">
+        <label>Full name</label>
+        <input class="form-control" type="text" placeholder="Your name">
+      </div>
+      <div class="form-field">
+        <label>Phone number</label>
+        <input class="form-control" type="tel" placeholder="+234 800 000 0000">
+      </div>
+      <div class="form-field">
+        <label>Email address</label>
+        <input class="form-control" type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-field">
+        <label>Preferred viewing date</label>
+        <input class="form-control" type="date">
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea class="form-control" placeholder="I'd like to arrange a viewing of this property…"></textarea>
+      </div>
+      <div class="inquiry-btns">
+        <button class="btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button>
+        <button class="btn-submit" onclick="submitInquiry()"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+        <button class="btn-call"><i class="fas fa-phone"></i> Call Agent: +234 802 345 6789</button>
+      </div>
+      <p class="form-note">Your details are kept private and shared only with the listing agent. No spam, ever.</p>
+    </div>
+
+    <!-- Agent -->
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-avatar">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80" alt="Adaeze Okonkwo">
+          <div class="agent-online"></div>
+        </div>
+        <div class="agent-info">
+          <h4>Adaeze Okonkwo</h4>
+          <p>Senior Property Consultant</p>
+        </div>
+      </div>
+      <div class="agent-stats-row">
+        <div class="ag-stat"><div class="ag-stat-n">84</div><div class="ag-stat-l">Sold</div></div>
+        <div class="ag-stat"><div class="ag-stat-n">4.9</div><div class="ag-stat-l">Rating</div></div>
+        <div class="ag-stat"><div class="ag-stat-n">8yr</div><div class="ag-stat-l">Exp.</div></div>
+      </div>
+      <div class="agent-btns">
+        <button class="agent-btn solid"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        <button class="agent-btn outline"><i class="fas fa-envelope"></i> Email</button>
+        <button class="agent-btn outline"><i class="fas fa-user"></i> Profile</button>
+      </div>
+    </div>
+
+    <!-- Mini calc -->
+    <div class="calc-card">
+      <h3>Mortgage Estimate</h3>
+      <div class="calc-field">
+        <label>Property price (₦)</label>
+        <input type="number" id="cprice" value="680000000" oninput="miniCalc()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Down payment %</label>
+          <input type="number" id="cdp" value="20" min="10" max="60" oninput="miniCalc()">
+        </div>
+        <div class="calc-field">
+          <label>Rate % p.a.</label>
+          <input type="number" id="crate" value="18" step="0.5" oninput="miniCalc()">
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Loan term</label>
+        <select id="cterm" onchange="miniCalc()">
+          <option value="5">5 years</option>
+          <option value="10">10 years</option>
+          <option value="15" selected>15 years</option>
+          <option value="20">20 years</option>
+        </select>
+      </div>
+      <div class="calc-result-box">
+        <div class="crb-label">Estimated monthly payment</div>
+        <div class="crb-value" id="cresult">₦0</div>
+        <div class="crb-sub" id="cloanlabel">on a ₦0 loan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Inquiry sent!</span></div>
+
+<script>
+// === GALLERY IMAGES ===
+const imgs = [
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=85',
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb3?w=1400&q=85',
+  'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85',
+  'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=85',
+  'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1400&q=85',
+  'https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=1400&q=85',
+];
+let lbIdx = 0;
+function openLightbox(i) {
+  lbIdx = i;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  updateLightbox();
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + imgs.length) % imgs.length;
+  updateLightbox();
+}
+function updateLightbox() {
+  document.getElementById('lbImg').src = imgs[lbIdx];
+  document.getElementById('lbCounter').textContent = `${lbIdx+1} / ${imgs.length}`;
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'ArrowLeft') lbNav(-1);
+});
+
+// === FAV ===
+let isFav = false;
+function toggleFav() {
+  isFav = !isFav;
+  const btn = document.getElementById('favBtn');
+  btn.classList.toggle('on', isFav);
+  btn.innerHTML = `<i class="fas fa-heart"></i> ${isFav ? 'Saved' : 'Save'}`;
+  showToast(isFav ? 'Property saved to your favourites' : 'Removed from favourites');
+}
+
+// === SHARE ===
+function share() {
+  if (navigator.share) {
+    navigator.share({ title: 'Waterfront Duplex Villa — Luxora Realty', url: window.location.href });
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    showToast('Link copied to clipboard');
+  }
+}
+
+// === TABS ===
+function switchTab(id) {
+  document.querySelectorAll('.tab-item').forEach((t,i) => {
+    const ids = ['overview','features','floorplan','location'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// === READ MORE ===
+let expanded = false;
+function toggleDesc() {
+  expanded = !expanded;
+  document.getElementById('descMore').style.display = expanded ? 'block' : 'none';
+  document.getElementById('readMoreLabel').textContent = expanded ? 'Read less' : 'Read more';
+}
+
+// === DETAIL ROWS ===
+const rows = [
+  ['Property ID','LUX-BI-0042'],['Property type','Detached Villa'],['Year built','2022'],
+  ['Year renovated','2024'],['Title deed','C of O'],['Status','For Sale'],
+  ['Service charge','₦3.5M/year'],['Agency fee','5% (negotiable)'],['Legal fee','5%'],
+];
+document.getElementById('detailRows').innerHTML = rows.map((r,i) => `
+  <div style="padding:14px 16px;font-size:13px;color:var(--muted);background:${i%2===0?'var(--card)':'var(--bg3)'};">${r[0]}</div>
+  <div style="padding:14px 16px;font-size:13px;color:var(--off);font-weight:500;background:${i%2===0?'var(--card)':'var(--bg3)'};">${r[1]}</div>
+`).join('');
+
+// === TOAST ===
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// === SUBMIT ===
+function submitInquiry() {
+  showToast('Inquiry sent! Agent will respond within 2 hours');
+}
+
+// === MINI CALC ===
+function fmtN(n) { return '₦' + Math.round(n).toLocaleString('en-NG'); }
+function miniCalc() {
+  const price = parseFloat(document.getElementById('cprice').value) || 0;
+  const dp = (parseFloat(document.getElementById('cdp').value) || 20) / 100;
+  const rate = (parseFloat(document.getElementById('crate').value) || 18) / 100 / 12;
+  const months = parseInt(document.getElementById('cterm').value) * 12;
+  const loan = price * (1 - dp);
+  let monthly = 0;
+  if (rate > 0 && months > 0) monthly = loan * (rate * Math.pow(1+rate,months)) / (Math.pow(1+rate,months) - 1);
+  document.getElementById('cresult').textContent = fmtN(monthly);
+  document.getElementById('cloanlabel').textContent = `on a ${fmtN(loan)} loan`;
+}
+miniCalc();
+</script>
+</body>
+</html>
